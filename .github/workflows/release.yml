@@ -140,7 +140,7 @@ jobs:
           if-no-files-found: error
 
   linux:
-    needs: prepare
+    needs: [prepare, windows]
     if: needs.prepare.outputs.skip != 'true'
     # The oldest supported Ubuntu, so the binary runs on older glibc too.
     runs-on: ubuntu-22.04
@@ -245,7 +245,7 @@ jobs:
   # Built on archlinux:latest, which moves under it: if this fails, the release and the
   # nightly still go out, just without the Arch package.
   arch:
-    needs: prepare
+    needs: [prepare, linux]
     if: needs.prepare.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -281,7 +281,7 @@ jobs:
   # One job per architecture, side by side, as on Windows. Both run on the Apple
   # silicon runner; the Intel build is cross-compiled there.
   macos:
-    needs: prepare
+    needs: [prepare, linux]
     if: needs.prepare.outputs.skip != 'true'
     runs-on: macos-latest
     strategy:
