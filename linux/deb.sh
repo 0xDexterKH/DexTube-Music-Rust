@@ -78,6 +78,6 @@ Description: DexTube Music, a native YouTube Music client
 EOF
 
 mkdir -p "$out"
-deb="$out/aeri_${filever}_$arch.deb"
+deb="$out/dtm-rs_${filever}_$arch.deb"
 dpkg-deb --build --root-owner-group "$pkg" "$deb"
 echo "Built $deb"

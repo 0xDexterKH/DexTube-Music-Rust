@@ -91,6 +91,6 @@ cp -a "$pkg/." %{buildroot}/
 EOF
 
 rpmbuild -bb --quiet --define "_topdir $work/rpmbuild" "$work/dtm-rs.spec"
-rpm="$out/aeri-$filever-1.$arch.rpm"
+rpm="$out/dtm-rs-$filever-1.$arch.rpm"
 cp "$work"/rpmbuild/RPMS/"$arch"/*.rpm "$rpm"
 echo "Built $rpm"

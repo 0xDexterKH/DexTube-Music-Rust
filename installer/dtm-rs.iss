@@ -2,9 +2,9 @@
 ; %APPDATA% and this script keep that name.
 ; Build: cargo build --release, then
 ;   iscc installer\dtm-rs.iss
-; Output: installer\Output\aeri-setup-<version>.exe
+; Output: installer\Output\dtm-rs-setup-<version>.exe
 ; ARM64: cargo build --release --target aarch64-pc-windows-msvc, then
-;   iscc /DArm64 installer\dtm-rs.iss  ->  aeri-setup-<version>-arm64.exe
+;   iscc /DArm64 installer\dtm-rs.iss  ->  dtm-rs-setup-<version>-arm64.exe
 
 #define AppName "DexTube Music"
 ; A nightly build passes its own: iscc /DAppVersion=0.2.34-nightly.20261110
@@ -40,7 +40,7 @@ PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed={#Arch}
 ArchitecturesInstallIn64BitMode={#Arch}
 MinVersion=10.0
-OutputBaseFilename=aeri-setup-{#AppVersion}{#Suffix}
+OutputBaseFilename=dtm-rs-setup-{#AppVersion}{#Suffix}
 Compression=lzma2/ultra
 SolidCompression=yes
 WizardStyle=modern
@@ -52,7 +52,7 @@ CloseApplications=yes
 [Messages]
 ; Setup shows this when the processor isn't allowed, and on ARM64 that only happens on an
 ; Intel or AMD PC, where the default "doesn't support this version of Windows" misleads (#117).
-WindowsVersionNotSupported=This is the DexTube Music installer for Windows on ARM PCs, and this PC has an Intel or AMD processor.%n%nDownload aeri-setup-{#AppVersion}.exe instead, the one without -arm64 in its name.
+WindowsVersionNotSupported=This is the DexTube Music installer for Windows on ARM PCs, and this PC has an Intel or AMD processor.%n%nDownload dtm-rs-setup-{#AppVersion}.exe instead, the one without -arm64 in its name.
 #endif
 
 [Tasks]

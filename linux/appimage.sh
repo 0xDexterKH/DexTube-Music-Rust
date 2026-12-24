@@ -49,7 +49,7 @@ install -Dm644 "$root/linux/dtm-rs.desktop" "$app/dtm-rs.desktop"
 install -Dm644 "$root/assets/icon/icon.png" "$app/dtm-rs.png"
 install -Dm644 "$root/assets/icon/icon.png" "$app/usr/share/icons/hicolor/256x256/apps/dtm-rs.png"
 
-image="$out/aeri-$version-linux-$arch.AppImage"
+image="$out/dtm-rs-$version-linux-$arch.AppImage"
 # Unpacked rather than mounted: CI runners have no FUSE. Built aside, on the same disk,
 # and moved in, so a failed build leaves no half-written image to attach.
 APPIMAGE_EXTRACT_AND_RUN=1 ARCH=$arch "$APPIMAGETOOL" --no-appstream --runtime-file "$APPIMAGE_RUNTIME" "$app" "$work/image"

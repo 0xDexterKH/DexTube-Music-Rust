@@ -88,7 +88,7 @@ chown -R builder:builder _archpkg
 runuser -u builder -- bash -c \
   'cd /src/_archpkg && makepkg --force --noconfirm --nodeps'
 
-pkg="aeri-$file_version-1-x86_64.pkg.tar.zst"
+pkg="dtm-rs-$file_version-1-x86_64.pkg.tar.zst"
 built="dtm-rs-${epoch:+$epoch:}$pkg_version-1-x86_64.pkg.tar.zst"
 cp "_archpkg/$built" "out/$pkg"
 ls -lh "out/$pkg"
