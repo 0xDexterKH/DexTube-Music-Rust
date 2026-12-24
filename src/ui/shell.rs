@@ -1298,18 +1298,24 @@ pub fn top_bar(app: &mut App, ui: &mut Ui) -> Rect {
         let show_logo = logo_in_bar(tb, is_rail(app), ui.available_width());
         let brand = |app: &mut App, ui: &mut Ui| {
             ui.add_space(6.0);
-            let (icon_r, _) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::hover());
-            let ppp = ui.ctx().pixels_per_point();
-            let mark = Rect::from_min_size(icon_r.min.round_to_pixels(ppp), icon_r.size().round_to_pixels(ppp));
-            super::pages::icon_at(ui, crate::appicon::get(crate::appicon::CLASSIC), mark);
-            ui.add_space(6.0);
             let accent = app.accent_color();
-            let text_r = ui.allocate_ui_with_layout(vec2(136.0, app.look().app.search_look.height.max(30.0)), egui::Layout::left_to_right(egui::Align::Center), |ui| logo_name(ui, tb, accent)).inner;
-            let resp = named(ui.interact(icon_r.union(text_r), ui.scope_id().with("bar-logo-home"), Sense::click()), crate::tr!("settings-home")).on_hover_cursor(egui::CursorIcon::PointingHand);
+            let row_h = app.look().app.search_look.height.max(30.0);
+            let resp_r = ui
+                .allocate_ui_with_layout(vec2(164.0, row_h), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                    ui.spacing_mut().item_spacing.x = 6.0;
+                    let (icon_r, _) = ui.allocate_exact_size(vec2(26.0, 26.0), Sense::hover());
+                    let ppp = ui.ctx().pixels_per_point();
+                    let mark = Rect::from_min_size(icon_r.min.round_to_pixels(ppp), icon_r.size().round_to_pixels(ppp));
+                    super::pages::icon_at(ui, crate::appicon::get(crate::appicon::CLASSIC), mark);
+                    let text_r = logo_name(ui, tb, accent);
+                    icon_r.union(text_r)
+                })
+                .inner;
+            let resp = named(ui.interact(resp_r, ui.scope_id().with("bar-logo-home"), Sense::click()), crate::tr!("settings-home")).on_hover_cursor(egui::CursorIcon::PointingHand);
             if resp.clicked() {
                 app.actions.push(Action::Go(Page::Home));
             }
-            ui.add_space(10.0);
+            ui.add_space(8.0);
         };
         if show_logo && !cfg!(target_os = "macos") {
             brand(app, ui);
