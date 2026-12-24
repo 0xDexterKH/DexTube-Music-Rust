@@ -98,6 +98,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.name }}
+          cache-on-failure: true
 
       - name: Check versions match
         shell: bash
@@ -156,6 +157,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
 
       - name: Install libraries
         run: |
@@ -305,11 +308,11 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.arch }}
+          cache-on-failure: true
 
-      # The tests run on the Apple silicon runner itself; a release isn't published
-      # without them passing.
+      # Skip duplicate tests when called from tests.yml (which already passed them).
       - name: Test
-        if: matrix.arch == 'aarch64'
+        if: matrix.arch == 'aarch64' && github.event_name != 'workflow_call'
         run: cargo test --locked --target aarch64-apple-darwin
 
       - name: Build
