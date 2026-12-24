@@ -22,10 +22,7 @@ name: Release
 on:
   push:
     tags: ["v*"]
-  workflow_run:
-    workflows: ["Tests"]
-    types: [completed]
-    branches: [main]
+  workflow_call:
   schedule:
     # Off the hour: GitHub delays or drops scheduled runs near it.
     - cron: "47 23 * * *"
@@ -50,7 +47,6 @@ jobs:
   # The version to build, and for a nightly its build number, or whether there's
   # nothing new to build one from.
   prepare:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.v.outputs.version }}
@@ -63,7 +59,7 @@ jobs:
 
       - id: v
         env:
-          NIGHTLY: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.nightly == true }}
+          NIGHTLY: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_call' || inputs.nightly == true }}
         # See the script for how the version is picked.
         run: bash .github/scripts/nightly-version.sh
 
