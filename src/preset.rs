@@ -15,7 +15,7 @@ use serde::Deserialize;
 /// Id of the app's own look, used when a saved theme no longer exists.
 pub const DEFAULT_ID: &str = "youtube-music";
 /// The ids it had before being renamed: still in saved settings, files and links.
-const OLD_DEFAULT_IDS: [&str; 2] = ["ytm-rs", "aeri"];
+const OLD_DEFAULT_IDS: [&str; 3] = ["ytm-rs", "aeri", "classic"];
 
 /// The id a theme has now, given that one or one it had before.
 pub fn current_id(id: &str) -> &str {
@@ -2555,7 +2555,7 @@ mod tests {
         assert_eq!(all().len(), FILES.len());
         assert_eq!(get("nope").id, DEFAULT_ID);
         assert_eq!(all()[0].id, DEFAULT_ID);
-        assert_eq!(all()[1].id, "classic");
+        assert_eq!(all()[0].id, "youtube-music");
     }
 
     /// The playlists' heading has its + unless a theme turns it off.
@@ -2593,12 +2593,12 @@ mod tests {
     #[test]
     fn the_app_comes_with_two_themes() {
         let ids: Vec<&str> = all().iter().map(|p| p.id.as_str()).collect();
-        assert_eq!(ids, ["youtube-music", "classic"]);
+        assert_eq!(ids, ["youtube-music"]);
         assert_eq!(RETIRED.len(), 28);
         for id in RETIRED {
             assert!(valid_id(id) && !is_builtin(id) && is_retired(id), "{id}");
         }
-        assert!(["youtube-music", "classic", "ytm-rs", "midnight-drive", ""].iter().all(|id| !is_retired(id)));
+        assert!(["youtube-music", "ytm-rs", "midnight-drive", ""].iter().all(|id| !is_retired(id)));
     }
 
     /// The pill's lyrics are read from their file, and are no theme's.
@@ -2695,7 +2695,7 @@ mod tests {
         let dir = theme_dir("install");
         let id = "test-install-one";
         assert_eq!(get(id).id, DEFAULT_ID);
-        assert!(!is_installed(id) && !is_builtin(id) && is_builtin("classic"));
+        assert!(!is_installed(id) && !is_builtin(id) && is_builtin("youtube-music"));
 
         let first = install(&dir, &theme_json(id, "Zebra")).unwrap();
         assert!(dir.join(format!("{id}.json")).is_file() && !dir.join(format!("{id}.json.part")).exists());
@@ -2742,11 +2742,11 @@ mod tests {
     #[test]
     fn built_in_themes_win() {
         let dir = theme_dir("builtin");
-        assert_eq!(install(&dir, &theme_json("classic", "Mine")).err(), Some(InstallError::BuiltIn));
+        assert_eq!(install(&dir, &theme_json("youtube-music", "Mine")).err(), Some(InstallError::BuiltIn));
         assert_eq!(install(&dir, &theme_json(DEFAULT_ID, "Mine")).err(), Some(InstallError::BuiltIn));
         assert!(!dir.exists());
-        assert!(!remove(&dir, "classic"));
-        assert!(get("classic").name != "Mine" && !is_installed("classic"));
+        assert!(!remove(&dir, "youtube-music"));
+        assert!(get("youtube-music").name != "Mine" && !is_installed("youtube-music"));
     }
 
     /// The app's own theme goes by the id it had before the app was renamed too, and no theme
@@ -2754,7 +2754,7 @@ mod tests {
     #[test]
     fn the_apps_own_theme_answers_to_its_old_id() {
         let dir = theme_dir("old-id");
-        assert_eq!((DEFAULT_ID, current_id("ytm-rs"), current_id("aeri"), current_id("classic")), ("youtube-music", "youtube-music", "youtube-music", "classic"));
+        assert_eq!((DEFAULT_ID, current_id("ytm-rs"), current_id("aeri"), current_id("classic")), ("youtube-music", "youtube-music", "youtube-music", "youtube-music"));
         assert!(std::ptr::eq(get("ytm-rs"), get(DEFAULT_ID)) && get("ytm-rs").name == "YouTube Music");
         assert!(is_builtin("ytm-rs") && all().iter().all(|p| p.id != "ytm-rs"));
         assert_eq!(install(&dir, &theme_json("ytm-rs", "Mine")).err(), Some(InstallError::BuiltIn));
@@ -2917,7 +2917,7 @@ mod tests {
         std::fs::write(dir.join("test-load-broken.json"), "{ not json").unwrap();
         std::fs::write(dir.join("test-load-newer.json"), r#"{"id": "test-load-newer", "from_the_future": 1}"#).unwrap();
         std::fs::write(dir.join("test-load-renamed.json"), theme_json("test-load-other", "Renamed")).unwrap();
-        std::fs::write(dir.join("classic.json"), theme_json("classic", "Mine")).unwrap();
+        std::fs::write(dir.join("youtube-music.json"), theme_json("youtube-music", "Mine")).unwrap();
         std::fs::write(dir.join("test-load-part.json.part"), theme_json("test-load-part", "Half")).unwrap();
         std::fs::write(dir.join("test-load-big.json"), format!(r#"{{"id": "test-load-big", "blurb": "{}"}}"#, "a".repeat(MAX_THEME_BYTES))).unwrap();
         load_installed(&dir);
@@ -2925,7 +2925,7 @@ mod tests {
         for id in ["test-load-broken", "test-load-newer", "test-load-renamed", "test-load-other", "test-load-part", "test-load-big"] {
             assert!(!is_installed(id), "{id} was loaded");
         }
-        assert!(!is_installed("classic") && get("classic").name != "Mine");
+        assert!(!is_installed("youtube-music") && get("youtube-music").name != "Mine");
         // The files passed over are still there to be looked at.
         assert!(dir.join("test-load-broken.json").is_file());
         assert!(remove(&dir, "test-load-good"));

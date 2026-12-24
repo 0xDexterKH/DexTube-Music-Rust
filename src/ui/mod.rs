@@ -1301,7 +1301,7 @@ fn distinct_pins(a: Option<Pin>, b: Option<Pin>) -> (Option<Pin>, Option<Pin>) {
 /// it has now.
 fn saved_theme(set: Option<String>, get: &dyn Fn(&str) -> Option<String>) -> String {
     // The old "Classic theme" switch is the Classic theme now.
-    let id = set.or_else(|| get("default_theme").filter(|v| v == "1").map(|_| "classic".to_owned())).or_else(|| get("theme"));
+    let id = set.or_else(|| get("default_theme").filter(|v| v == "1").map(|_| crate::preset::DEFAULT_ID.to_owned())).or_else(|| get("theme"));
     crate::preset::current_id(id.as_deref().unwrap_or(crate::preset::DEFAULT_ID)).to_owned()
 }
 
@@ -4105,7 +4105,7 @@ mod time_tests {
         assert_eq!(saved_theme(None, &saved("ytm-rs")), "youtube-music");
         assert_eq!(saved_theme(None, &saved("lucid")), "lucid");
         assert_eq!(saved_theme(Some("ytm-rs".into()), &saved("lucid")), "youtube-music");
-        assert_eq!(saved_theme(None, &|k| (k == "default_theme").then(|| "1".to_owned())), "classic");
+        assert_eq!(saved_theme(None, &|k| (k == "default_theme").then(|| "1".to_owned())), "youtube-music");
     }
 
     #[test]

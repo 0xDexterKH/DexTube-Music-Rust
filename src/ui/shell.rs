@@ -693,12 +693,12 @@ pub fn sidebar(app: &mut App, ui: &mut Ui) {
     // (to clear macOS's window buttons) moves them over by half what it added, as it
     // collapses. Only that: elsewhere, and in a theme's own wide rail, they stay put.
     let shift = (rail_w - item.rail_px.max(60.0)).max(0.0) / 2.0 * t;
-    let icon_x = ICON_X + shift;
+    let row_w = ui.available_width();
+    let icon_x = egui::lerp((ICON_X + shift)..=(row_w / 2.0), t);
 
     // Brand row. Laid out on its own, with only its height taken here: on the rail
     // it's wider than the rail, and would widen every row under it past what's seen, their
     // highlights cut off at the rail's edge.
-    let row_w = ui.available_width();
     let head_rect = Rect::from_min_size(ui.cursor().min, vec2(row_w, ui.spacing().interact_size.y));
     let mut head = ui.new_child(egui::UiBuilder::new().max_rect(head_rect).layout(egui::Layout::left_to_right(egui::Align::Center)));
     {
@@ -707,7 +707,8 @@ pub fn sidebar(app: &mut App, ui: &mut Ui) {
         if cfg!(target_os = "macos") {
             ui.add_space(icon_x - 16.0);
         } else {
-            ui.add_space(4.0 + shift);
+            let lead = egui::lerp((4.0 + shift)..=((row_w - 40.0) / 2.0).max(0.0), t);
+            ui.add_space(lead);
             let (r, resp) = ui.allocate_exact_size(vec2(40.0, 32.0), Sense::click());
             sidebar_button(app, ui, r, resp);
             ui.add_space(8.0);

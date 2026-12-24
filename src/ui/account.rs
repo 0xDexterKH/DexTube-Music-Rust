@@ -66,20 +66,13 @@ impl App {
         });
     }
 
-    pub(super) fn start_sign_in(&self, ctx: &egui::Context) {
-        if self.signing_in.swap(true, Ordering::Relaxed) {
-            return;
-        }
-        let (backend, busy, ctx) = (self.backend.clone(), self.signing_in.clone(), ctx.clone());
-        crate::login::spawn(crate::login::Site::Google, self.backend.login_profile(), move |outcome| {
-            match outcome {
-                crate::login::Outcome::Cookie(c) => backend.request(Req::SetCookie(c)),
-                crate::login::Outcome::Cancelled => {}
-                crate::login::Outcome::Failed(e) => backend.report_error(crate::tr!("login-failed", error = e.as_str())),
-            }
-            busy.store(false, Ordering::Relaxed);
-            ctx.request_repaint();
-        });
+    pub(super) fn start_sign_in(&mut self, ctx: &egui::Context) {
+        ctx.open_url(egui::OpenUrl::new_tab(
+            "https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fmusic.youtube.com%2F",
+        ));
+        self.cookie_import_open = true;
+        self.settings_tab = super::pages::SettingsTab::Account;
+        self.settings_open = true;
     }
 }
 
