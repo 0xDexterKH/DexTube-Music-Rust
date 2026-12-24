@@ -411,7 +411,6 @@ settings-preview = Vorschau
 settings-preview-desc = So sieht das Symbol in der Taskleiste und im Infobereich aus.
 settings-app-icon-named = App-Symbol: { $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = Klassisch
 settings-app-icon-smile-ring = Lächelnder Ring
 settings-app-icon-rust-gear = Rust-Zahnrad
 settings-app-icon-waveform = Wellenform
@@ -669,37 +668,9 @@ settings-esc = Esc
 
 ## Updates
 
-settings-updates = Updates
-settings-updates-dev-build = Updates funktionieren nur in der installierten oder portablen App. Dies ist ein Entwicklungs-Build.
-settings-checking-for-updates = Suche nach Updates…
-settings-up-to-date = Du verwendest die neueste Version ({ $version }).
-settings-update-downloading = { $version } wird geladen… { $percent } %
-settings-update-ready = Version { $version } ist bereit. Die Installation startet beim Schließen von DexTube Music.
-settings-update-available = Version { $version } ist verfügbar. { $step }
-settings-update-failed = Update-Suche fehlgeschlagen: { $error }
-settings-update-rate-limited = { $minutes ->
-    [one] GitHub begrenzt gerade die Update-Suche aus deinem Netzwerk. Versuch es in { $minutes } Minute erneut.
-   *[other] GitHub begrenzt gerade die Update-Suche aus deinem Netzwerk. Versuch es in { $minutes } Minuten erneut.
-}
-settings-version = Version { $version }.
-settings-automatic-updates-desc-packaged = Sucht nach neuen Versionen und meldet, wenn eine verfügbar ist.
-settings-automatic-updates-desc = Lädt neue Versionen im Hintergrund und installiert sie beim Schließen der App.
-settings-automatic-updates = Automatische Updates
-settings-update-channel = Updatekanal
-settings-nightly = Nightly
-settings-stable = Stabil
 settings-status = Status
-settings-restart-to-update = Zum Aktualisieren neu starten
 settings-download = Herunterladen
-settings-check-now = Jetzt prüfen
-settings-another-copy = Weitere Installation
-settings-another-copy-desc = DexTube Music wurde auch über { $kind } installiert. Befehl zum Entfernen dieser Installation: { $cmd }
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = das .deb-Paket
-settings-another-copy-arch = das Arch-Paket
-settings-another-copy-rpm = das .rpm-Paket
-settings-whats-new = Neuerungen
-settings-whats-new-in = Neu in { $version }
 
 ## About
 
@@ -716,11 +687,6 @@ settings-about-background-credit = Portierung von Kawarp, MIT © Better Lyrics
 settings-fonts-and-icons = Schriften und Symbole
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { $count ->
-    [one] Schon { $shown } Download
-   *[other] Schon { $shown } Downloads
-}
-settings-counting-downloads = Downloads werden gezählt…
 settings-sing-desc = Download von Mitsingen: { $size }
 settings-sing-none = Nicht heruntergeladen
 settings-sing-remove = Entfernen

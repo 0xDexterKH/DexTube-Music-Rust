@@ -1,6 +1,5 @@
 ### App interface.
 
-window-update-ready = Aktualizacja gotowa
 
 ui-off = Wył.
 ui-none = Brak
@@ -30,32 +29,7 @@ window-tray-show = Pokaż DexTube Music
 window-quit = Zakończ
 window-startup-error-title = DexTube Music nie mógł się otworzyć
 window-startup-error-log = Szczegóły zapisano w { $path }.
-window-update-available = Dostępna aktualizacja
-window-release-available = Wydano DexTube Music { $version }
-window-update-to = Uruchom ponownie, aby zaktualizować do DexTube Music { $version }
-window-release-notes-github = Pełne informacje o wydaniu na GitHubie
-window-current-version = Aktualnie używana wersja.
-window-loading-notes = Wczytywanie informacji o wydaniu…
-window-later = Później
-window-updated = Zaktualizowano do { $version }
-window-what-changed = Oto zmiany.
 # Last in the card shown after updating, for the changes it leaves out.
-window-more-changes = { $count ->
-    [one] + { $count } kolejna zmiana
-    [few] + { $count } kolejne zmiany
-    [many] + { $count } kolejnych zmian
-   *[other] + { $count } kolejnej zmiany
-}
-window-dismiss = Zamknij
-window-all-notes = Zobacz wszystkie informacje
-window-got-it = Rozumiem
-window-installed-when-closed = Wersja { $version } jest gotowa. Zainstaluje się po zamknięciu aplikacji.
-window-notes-status = Używasz wersji { $version }. { $step }
-window-package-instructions = Pobierz nowy pakiet i zainstaluj go poleceniem sudo pacman -U.
-window-package-download = Pobierz i otwórz nowy plik .deb, aby go zainstalować.
-window-package-rpm = Pobierz nowy pakiet .rpm i zainstaluj go nad tym, używając sudo dnf install w Fedorze lub sudo zypper install --oldpackage --allow-unsigned-rpm w openSUSE.
-window-package-appimage = Pobierz nowy AppImage i użyj go zamiast tego.
-window-package-flatpak = Ta kopia aktualizuje się przez Flatpak: uruchom flatpak update albo sprawdź w sklepie z oprogramowaniem.
 window-keyboard-volume-up = Zwiększ głośność
 window-keyboard-volume-down = Zmniejsz głośność
 widget-pin-playlist = Przypnij playlistę

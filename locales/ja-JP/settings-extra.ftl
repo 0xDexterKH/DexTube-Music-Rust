@@ -1,7 +1,6 @@
 ### Options and descriptions used in Settings.
 
 extra-renderer-desc = OpenGL の代わりに { $api }（wgpu）を使用します。メモリ使用量は約3倍になりますが、OpenGL で表示に問題がある場合に有効です。{ $api } を起動できない場合は OpenGL に戻ります。
-extra-channel-release-desc = 安定版は日常利用向けです。Nightly ビルドは試験的なもので、不具合が発生する可能性があります。
 extra-theme-accessible-name = テーマ：{ $name }
 extra-built-in = 組み込み
 extra-theme-author = 作者：{ $name }

@@ -1,6 +1,5 @@
 ### App interface.
 
-window-update-ready = Đã sẵn sàng cập nhật
 
 ui-off = Tắt
 ui-none = Không có
@@ -30,27 +29,7 @@ window-tray-show = Hiện DexTube Music
 window-quit = Thoát
 window-startup-error-title = DexTube Music không mở được
 window-startup-error-log = Chi tiết đã được ghi vào { $path }.
-window-update-available = Đã có bản cập nhật
-window-release-available = DexTube Music { $version } đã hết
-window-update-to = Khởi động lại để cập nhật lên DexTube Music { $version }
-window-release-notes-github = Ghi chú phát hành đầy đủ trên GitHub
-window-current-version = Phiên bản bạn đang chạy.
-window-loading-notes = Đang tải ghi chú phát hành…
-window-later = Sau này
-window-updated = Đã cập nhật lên { $version }
-window-what-changed = Đây là những gì đã thay đổi.
 # Last in the card shown after updating, for the changes it leaves out.
-window-more-changes = + { $count } thay đổi khác
-window-dismiss = Loại bỏ
-window-all-notes = Xem tất cả ghi chú
-window-got-it = Hiểu rồi
-window-installed-when-closed = Phiên bản { $version } đã sẵn sàng. Nó cài đặt khi bạn đóng ứng dụng.
-window-notes-status = Bạn đang sử dụng { $version }. { $step }
-window-package-instructions = Tải xuống gói mới và cài đặt nó với sudo pacman -U.
-window-package-download = Tải xuống .deb mới và mở nó để cài đặt nó qua cái này.
-window-package-rpm = Tải .rpm mới và cài đè lên bản này bằng sudo dnf install trên Fedora hoặc sudo zypper install --oldpackage --allow-unsigned-rpm trên openSUSE.
-window-package-appimage = Tải AppImage mới và dùng nó thay cho cái này.
-window-package-flatpak = Bản này cập nhật qua Flatpak: chạy flatpak update hoặc xem trong kho phần mềm.
 window-keyboard-volume-up = Tăng âm lượng
 window-keyboard-volume-down = Giảm âm lượng
 widget-pin-playlist = Ghim danh sách phát

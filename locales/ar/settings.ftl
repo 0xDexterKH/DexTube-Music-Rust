@@ -411,7 +411,6 @@ settings-preview = معاينة
 settings-preview-desc = شكلها على شريط المهام وفي شريط النظام.
 settings-app-icon-named = أيقونة التطبيق: { $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = كلاسيكي
 settings-app-icon-smile-ring = حلقة مبتسمة
 settings-app-icon-rust-gear = ترس Rust
 settings-app-icon-waveform = موجة صوتية
@@ -676,41 +675,9 @@ settings-esc = Esc
 
 ## Updates
 
-settings-updates = التحديثات
-settings-updates-dev-build = تعمل التحديثات فقط في التطبيق المثبّت أو النسخة المحمولة (هذه نسخة تطوير).
-settings-checking-for-updates = جارٍ التحقق من وجود تحديثات…
-settings-up-to-date = لديك أحدث إصدار ({ $version }).
-settings-update-downloading = جارٍ تنزيل { $version }… { $percent }%
-settings-update-ready = الإصدار { $version } جاهز. سيتم تثبيته عند إغلاق DexTube Music.
-settings-update-available = متوفر الإصدار { $version }. { $step }
-settings-update-failed = يعذّر التحقق من وجود تحديثات: { $error }
-settings-update-rate-limited = { $minutes ->
-    [zero] يحد GitHub من التحقق من التحديثات على شبكتك. أعد المحاولة بعد { $minutes } دقيقة.
-    [one] يحد GitHub من التحقق من التحديثات على شبكتك. أعد المحاولة بعد { $minutes } دقيقة.
-    [two] يحد GitHub من التحقق من التحديثات على شبكتك. أعد المحاولة بعد { $minutes } دقيقتين.
-    [few] يحد GitHub من التحقق من التحديثات على شبكتك. أعد المحاولة بعد { $minutes } دقائق.
-    [many] يحد GitHub من التحقق من التحديثات على شبكتك. أعد المحاولة بعد { $minutes } دقيقة.
-   *[other] يحد GitHub من التحقق من التحديثات على شبكتك. أعد المحاولة بعد { $minutes } دقيقة.
-}
-settings-version = الإصدار { $version }.
-settings-automatic-updates-desc-packaged = التحقق من وجود إصدارات جديدة وإعلامك عند توفر أحدها.
-settings-automatic-updates-desc = تنزيل الإصدارات الجديدة في الخلفية وتثبيتها عند إغلاق التطبيق.
-settings-automatic-updates = التحديثات التلقائية
-settings-update-channel = قناة التحديثات
-settings-nightly = تجريبية (Nightly)
-settings-stable = مستقرة (Stable)
 settings-status = الحالة
-settings-restart-to-update = إعادة التشغيل للتحديث
 settings-download = تنزيل
-settings-check-now = التحقق الآن
-settings-another-copy = نسخة أخرى
-settings-another-copy-desc = تطبيق DexTube Music مثبّت أيضًا من { $kind }. لإزالة تلك النسخة، شغّل { $cmd }
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = حزمة .deb
-settings-another-copy-arch = حزمة Arch
-settings-another-copy-rpm = حزمة .rpm
-settings-whats-new = ما الجديد
-settings-whats-new-in = ما الجديد في { $version }
 
 ## About
 
@@ -727,15 +694,6 @@ settings-about-background-credit = منفذ منقول من Kawarp، رخصة MI
 settings-fonts-and-icons = الخطوط والأيقونات
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { $count ->
-    [zero] لم يتم تنزيل أي عنصر بعد
-    [one] تنزيل واحد والعدد في ازدياد
-    [two] تنزيلان والعدد في ازدياد
-    [few] { $shown } تنزيلات والعدد في ازدياد
-    [many] { $shown } تنزيلًا والعدد في ازدياد
-   *[other] { $shown } تنزيل والعدد في ازدياد
-}
-settings-counting-downloads = جارٍ حساب التنزيلات…
 settings-sing-desc = تنزيل الغناء: { $size }
 settings-sing-none = غير منزَّل
 settings-sing-remove = إزالة

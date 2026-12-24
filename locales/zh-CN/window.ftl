@@ -1,6 +1,5 @@
 ### App interface.
 
-window-update-ready = 更新准备就绪
 
 ui-off = 关闭
 ui-none = 无
@@ -30,27 +29,7 @@ window-tray-show = 显示 DexTube Music
 window-quit = 退出
 window-startup-error-title = DexTube Music 无法打开
 window-startup-error-log = 详细信息已写入 { $path }。
-window-update-available = 可用更新
-window-release-available = DexTube Music { $version } 已出
-window-update-to = 重新启动以更新到 DexTube Music { $version }
-window-release-notes-github = GitHub 的完整发行说明
-window-current-version = 您正在运行的版本。
-window-loading-notes = 正在加载发行说明...
-window-later = 稍后
-window-updated = 更新为{ $version }
-window-what-changed = 变化如下。
 # Last in the card shown after updating, for the changes it leaves out.
-window-more-changes = + 另外 { $count } 项更改
-window-dismiss = 驳回
-window-all-notes = 查看所有注释
-window-got-it = 明白了
-window-installed-when-closed = { $version } 版本已准备就绪。当您关闭应用程序时它会安装。
-window-notes-status = 您正在使用 { $version }。 { $step }
-window-package-instructions = 下载新软件包并使用 sudo pacman -U 进行安装。
-window-package-download = 下载新的 .deb 并打开它以覆盖此版本。
-window-package-rpm = 下载新的 .rpm 并覆盖安装此版本：在 Fedora 上使用 sudo dnf install，在 openSUSE 上使用 sudo zypper install --oldpackage --allow-unsigned-rpm。
-window-package-appimage = 下载新的 AppImage，用它替换这一个。
-window-package-flatpak = 此版本通过 Flatpak 更新：运行 flatpak update，或到软件商店查看。
 window-keyboard-volume-up = 音量调高
 window-keyboard-volume-down = 音量调低
 widget-pin-playlist = 固定播放列表

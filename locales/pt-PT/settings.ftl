@@ -411,7 +411,6 @@ settings-preview = Prévia
 settings-preview-desc = Como fica na barra de tarefas e no tabuleiro.
 settings-app-icon-named = Ícone da aplicação: { $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = Clássico
 settings-app-icon-smile-ring = Anel sorridente
 settings-app-icon-rust-gear = Engrenagem Rust
 settings-app-icon-waveform = Forma de onda
@@ -669,37 +668,9 @@ settings-esc = Esc
 
 ## Updates
 
-settings-updates = Atualizações
-settings-updates-dev-build = Atualizações só funcionam na aplicação instalado ou portátil (esta é uma build de desenvolvimento).
-settings-checking-for-updates = A verificar atualizações…
-settings-up-to-date = Tu está na versão mais recente ({ $version }).
-settings-update-downloading = A transferir { $version }… { $percent }%
-settings-update-ready = A versão { $version } está pronta. Instala quando fechar o DexTube Music.
-settings-update-available = A versão { $version } saiu. { $step }
-settings-update-failed = Não foi possível verificar atualizações: { $error }
-settings-update-rate-limited = { $minutes ->
-    [one] O GitHub está a limitar as verificações de atualização da sua rede. Tente outra vez em { $minutes } minuto.
-   *[other] O GitHub está a limitar as verificações de atualização da sua rede. Tente outra vez em { $minutes } minutos.
-}
-settings-version = Versão { $version }.
-settings-automatic-updates-desc-packaged = Verificar novas versões e avisar quando uma sair.
-settings-automatic-updates-desc = Transferir novas versões em segundo plano e instalá-las ao fechar a aplicação.
-settings-automatic-updates = Atualizações automáticas
-settings-update-channel = Canal de atualização
-settings-nightly = Nightly
-settings-stable = Estável
 settings-status = Status
-settings-restart-to-update = Reiniciar para atualizar
 settings-download = Transferir
-settings-check-now = Verificar agora
-settings-another-copy = Outra cópia
-settings-another-copy-desc = O DexTube Music também está instalado de { $kind }. Para remover essa cópia, execute { $cmd }
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = o .deb
-settings-another-copy-arch = o pacote do Arch
-settings-another-copy-rpm = o .rpm
-settings-whats-new = Novidades
-settings-whats-new-in = Novidades em { $version }
 
 ## About
 
@@ -716,11 +687,6 @@ settings-about-background-credit = Um port de Kawarp, MIT © Better Lyrics
 settings-fonts-and-icons = Fontes e ícones
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { $count ->
-    [one] { $shown } transferência e a contar
-   *[other] { $shown } transferências e a contar
-}
-settings-counting-downloads = A contar transferências…
 settings-sing-desc = Transferência do Cantar: { $size }
 settings-sing-none = Não transferido
 settings-sing-remove = Remover

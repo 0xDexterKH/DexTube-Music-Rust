@@ -411,7 +411,6 @@ settings-preview = Previzualizare
 settings-preview-desc = Cum arată în bara de activități și în zona de notificare.
 settings-app-icon-named = Pictograma aplicației: { $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = Clasică
 settings-app-icon-smile-ring = Inel zâmbitor
 settings-app-icon-rust-gear = Roată dințată Rust
 settings-app-icon-waveform = Formă de undă
@@ -672,38 +671,9 @@ settings-esc = Esc
 
 ## Updates
 
-settings-updates = Actualizări
-settings-updates-dev-build = Actualizările sunt disponibile doar în aplicația instalată sau portabilă. Aceasta este o versiune de dezvoltare.
-settings-checking-for-updates = Se caută actualizări…
-settings-up-to-date = Folosești cea mai recentă versiune ({ $version }).
-settings-update-downloading = Se descarcă { $version }… { $percent }%
-settings-update-ready = Versiunea { $version } este pregătită. Se va instala când închizi DexTube Music.
-settings-update-available = A apărut versiunea { $version }. { $step }
-settings-update-failed = Nu s-au putut căuta actualizări: { $error }
-settings-update-rate-limited = { RO_PLURAL($minutes) ->
-    [one] GitHub limitează verificările de actualizări din rețeaua ta. Încearcă din nou peste un minut.
-    [few] GitHub limitează verificările de actualizări din rețeaua ta. Încearcă din nou peste { $minutes } minute.
-   *[other] GitHub limitează verificările de actualizări din rețeaua ta. Încearcă din nou peste { $minutes } de minute.
-}
-settings-version = Versiunea { $version }.
-settings-automatic-updates-desc-packaged = Caută versiuni noi și anunță-mă când apare una.
-settings-automatic-updates-desc = Descarcă versiunile noi în fundal și instalează-le la închiderea aplicației.
-settings-automatic-updates = Actualizări automate
-settings-update-channel = Canal de actualizare
-settings-nightly = Nightly
-settings-stable = Stabil
 settings-status = Stare
-settings-restart-to-update = Repornește pentru actualizare
 settings-download = Descarcă
-settings-check-now = Verifică acum
-settings-another-copy = Altă instalare
-settings-another-copy-desc = DexTube Music este instalat și din { $kind }. Pentru a elimina acea copie, rulează { $cmd }
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = pachetul .deb
-settings-another-copy-arch = pachetul Arch
-settings-another-copy-rpm = pachetul .rpm
-settings-whats-new = Noutăți
-settings-whats-new-in = Noutăți în { $version }
 
 ## About
 
@@ -720,12 +690,6 @@ settings-about-background-credit = O adaptare a Kawarp, MIT © Better Lyrics
 settings-fonts-and-icons = Fonturi și pictograme
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { RO_PLURAL($count) ->
-    [one] { $shown } descărcare până acum
-    [few] { $shown } descărcări până acum
-   *[other] { $shown } de descărcări până acum
-}
-settings-counting-downloads = Se numără descărcările…
 settings-sing-desc = Fișiere descărcate pentru modul „Cântă”: { $size }
 settings-sing-none = Fișierele nu au fost descărcate
 settings-sing-remove = Elimină

@@ -1,6 +1,5 @@
 ### App interface.
 
-window-update-ready = アップデートの準備完了
 
 ui-off = オフ
 ui-none = なし
@@ -30,27 +29,7 @@ window-tray-show = DexTube Music を表示
 window-quit = 終了
 window-startup-error-title = DexTube Music を起動できませんでした
 window-startup-error-log = 詳細は { $path } に記録されました。
-window-update-available = アップデートがあります
-window-release-available = DexTube Music { $version } が公開されました
-window-update-to = 再起動して DexTube Music { $version } に更新
-window-release-notes-github = GitHub ですべてのリリースノートを表示
-window-current-version = 現在使用しているバージョンです。
-window-loading-notes = リリースノートを読み込み中…
-window-later = 後で
-window-updated = { $version } に更新しました
-window-what-changed = 今回の変更点です。
 # Last in the card shown after updating, for the changes it leaves out.
-window-more-changes = ほか { $count } 件の変更
-window-dismiss = 閉じる
-window-all-notes = すべてのリリースノートを表示
-window-got-it = OK
-window-installed-when-closed = バージョン { $version } の準備ができました。アプリを閉じるとインストールされます。
-window-notes-status = 現在のバージョンは { $version } です。{ $step }
-window-package-instructions = 新しいパッケージをダウンロードし、sudo pacman -U でインストールしてください。
-window-package-download = 新しい .deb をダウンロードして開き、上書きインストールしてください。
-window-package-rpm = 新しい .rpm をダウンロードし、Fedora では sudo dnf install、openSUSE では sudo zypper install --oldpackage --allow-unsigned-rpm で上書きインストールしてください。
-window-package-appimage = 新しい AppImage をダウンロードし、現在の AppImage の代わりに使用してください。
-window-package-flatpak = このアプリは Flatpak で更新します。flatpak update を実行するか、ソフトウェアストアで更新を確認してください。
 window-keyboard-volume-up = 音量を上げる
 window-keyboard-volume-down = 音量を下げる
 widget-pin-playlist = プレイリストをピン留め

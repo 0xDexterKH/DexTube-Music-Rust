@@ -29,8 +29,6 @@ window-tray-show = Show DexTube Music
 window-quit = Quit
 window-startup-error-title = DexTube Music couldn't open
 window-startup-error-log = Details were written to { $path }.
-# Last in the card shown after updating, for the changes it leaves out.
-}
 window-keyboard-volume-up = Volume up
 window-keyboard-volume-down = Volume down
 widget-pin-playlist = Pin playlist

@@ -417,7 +417,6 @@ settings-preview = プレビュー
 settings-preview-desc = タスクバーと通知領域での表示です。
 settings-app-icon-named = アプリアイコン：{ $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = クラシック
 settings-app-icon-smile-ring = スマイルリング
 settings-app-icon-rust-gear = Rust ギア
 settings-app-icon-waveform = 波形
@@ -678,34 +677,9 @@ settings-esc = Esc
 
 ## Updates
 
-settings-updates = アップデート
-settings-updates-dev-build = アップデートはインストール版とポータブル版でのみ利用できます。現在は開発ビルドです。
-settings-checking-for-updates = アップデートを確認中…
-settings-up-to-date = 最新バージョン（{ $version }）を使用しています。
-settings-update-downloading = { $version } をダウンロード中… { $percent }%
-settings-update-ready = バージョン { $version } の準備ができました。DexTube Music を終了するとインストールされます。
-settings-update-available = バージョン { $version } が公開されました。{ $step }
-settings-update-failed = アップデートを確認できませんでした：{ $error }
-settings-update-rate-limited = GitHub がこのネットワークからのアップデート確認を制限しています。{ $minutes } 分後にもう一度お試しください。
-settings-version = バージョン { $version }。
-settings-automatic-updates-desc-packaged = 新しいバージョンを確認し、公開されたら知らせます。
-settings-automatic-updates-desc = 新しいバージョンをバックグラウンドでダウンロードし、アプリの終了時にインストールします。
-settings-automatic-updates = 自動アップデート
-settings-update-channel = アップデートチャンネル
-settings-nightly = ナイトリー
-settings-stable = 安定版
 settings-status = 状態
-settings-restart-to-update = 再起動してアップデート
 settings-download = ダウンロード
-settings-check-now = 今すぐ確認
-settings-another-copy = 別のインストール先
-settings-another-copy-desc = DexTube Music は { $kind } からもインストールされています。そのインストールを削除するには、{ $cmd } を実行してください。
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = .deb パッケージ
-settings-another-copy-arch = Arch パッケージ
-settings-another-copy-rpm = .rpm パッケージ
-settings-whats-new = 更新内容
-settings-whats-new-in = { $version } の更新内容
 
 ## About
 
@@ -722,10 +696,6 @@ settings-about-background-credit = Kawarp の移植版、MIT © Better Lyrics
 settings-fonts-and-icons = フォントとアイコン
 settings-about-fonts-credit = Inter、DM Sans、Google Sans Flex、Figtree、Instrument Sans（SIL OFL 1.1）• Lucide（ISC）
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { $count ->
-   *[other] これまでに { $shown } 件のダウンロード
-}
-settings-counting-downloads = ダウンロード数を集計中…
 
 settings-sing-desc = Sing のダウンロード容量：{ $size }
 settings-sing-none = 未ダウンロード

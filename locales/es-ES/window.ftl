@@ -1,6 +1,5 @@
 ### App interface.
 
-window-update-ready = Actualización lista
 
 ui-off = Desactivado
 ui-none = Ninguno
@@ -30,30 +29,7 @@ window-tray-show = Mostrar DexTube Music
 window-quit = Salir
 window-startup-error-title = DexTube Music no pudo abrirse
 window-startup-error-log = Los detalles se escribieron en { $path }.
-window-update-available = Actualización disponible
-window-release-available = Ya está disponible DexTube Music { $version }
-window-update-to = Reinicia para actualizar a DexTube Music { $version }
-window-release-notes-github = Notas completas en GitHub
-window-current-version = La versión que estás usando.
-window-loading-notes = Cargando notas de la versión…
-window-later = Más tarde
-window-updated = Actualizado a { $version }
-window-what-changed = Estos son los cambios.
 # Last in the card shown after updating, for the changes it leaves out.
-window-more-changes = { $count ->
-    [one] + { $count } cambio más
-   *[other] + { $count } cambios más
-}
-window-dismiss = Cerrar
-window-all-notes = Ver todas las notas
-window-got-it = Entendido
-window-installed-when-closed = La versión { $version } está lista. Se instalará al cerrar la aplicación.
-window-notes-status = Estás en la versión { $version }. { $step }
-window-package-instructions = Descarga el paquete nuevo e instálalo con sudo pacman -U.
-window-package-download = Descarga y abre el nuevo .deb para instalarlo.
-window-package-rpm = Descarga el nuevo .rpm e instálalo sobre este, con sudo dnf install en Fedora o sudo zypper install --oldpackage --allow-unsigned-rpm en openSUSE.
-window-package-appimage = Descarga el nuevo AppImage y úsalo en lugar de este.
-window-package-flatpak = Esta copia se actualiza con Flatpak: ejecuta flatpak update o míralo en tu tienda de software.
 window-keyboard-volume-up = Subir volumen
 window-keyboard-volume-down = Bajar volumen
 widget-pin-playlist = Fijar lista

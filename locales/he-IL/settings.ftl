@@ -411,7 +411,6 @@ settings-preview = תצוגה מקדימה
 settings-preview-desc = איך זה נראה בשורת המשימות ובמגש המערכת.
 settings-app-icon-named = סמל האפליקציה: { $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = קלאסי
 settings-app-icon-smile-ring = טבעת מחייכת
 settings-app-icon-rust-gear = גלגל שיניים של Rust
 settings-app-icon-waveform = גל קול
@@ -673,38 +672,9 @@ settings-esc = Esc
 
 ## Updates
 
-settings-updates = עדכונים
-settings-updates-dev-build = עדכונים עובדים רק באפליקציה המותקנת או הניידת (זו גרסת פיתוח).
-settings-checking-for-updates = בודק עדכונים…
-settings-up-to-date = הגרסה שלך עדכנית ({ $version }).
-settings-update-downloading = מוריד את { $version }… { $percent }%
-settings-update-ready = גרסה { $version } מוכנה. היא מותקנת כשסוגרים את DexTube Music.
-settings-update-available = גרסה { $version } זמינה. { $step }
-settings-update-failed = לא ניתן לבדוק עדכונים: { $error }
-settings-update-rate-limited = { $minutes ->
-    [one] GitHub מגביל בדיקות עדכון מהרשת שלך. אפשר לנסות שוב בעוד דקה אחת.
-    [two] GitHub מגביל בדיקות עדכון מהרשת שלך. אפשר לנסות שוב בעוד שתי דקות.
-   *[other] GitHub מגביל בדיקות עדכון מהרשת שלך. אפשר לנסות שוב בעוד { $minutes } דקות.
-}
-settings-version = גרסה { $version }.
-settings-automatic-updates-desc-packaged = בודק אם יש גרסאות חדשות ומודיע כשיוצאת אחת.
-settings-automatic-updates-desc = מוריד גרסאות חדשות ברקע ומתקין אותן כשסוגרים את האפליקציה.
-settings-automatic-updates = עדכונים אוטומטיים
-settings-update-channel = ערוץ עדכונים
-settings-nightly = Nightly
-settings-stable = יציב
 settings-status = סטטוס
-settings-restart-to-update = הפעלה מחדש לעדכון
 settings-download = הורדה
-settings-check-now = בדיקה עכשיו
-settings-another-copy = עותק נוסף
-settings-another-copy-desc = DexTube Music מותקן גם מ{ $kind }. כדי להסיר את העותק הזה, יש להריץ { $cmd }
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = ה-.deb
-settings-another-copy-arch = חבילת Arch
-settings-another-copy-rpm = ה-.rpm
-settings-whats-new = מה חדש
-settings-whats-new-in = מה חדש ב-{ $version }
 
 ## About
 
@@ -721,12 +691,6 @@ settings-about-background-credit = פורט של Kawarp, MIT © Better Lyrics
 settings-fonts-and-icons = גופנים וסמלים
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { $count ->
-    [one] הורדה אחת ועוד נספרות
-    [two] שתי הורדות ועוד נספרות
-   *[other] { $shown } הורדות ועוד נספרות
-}
-settings-counting-downloads = סופר הורדות…
 settings-sing-desc = הורדת השירה: { $size }
 settings-sing-none = לא הורד
 settings-sing-remove = הסרה

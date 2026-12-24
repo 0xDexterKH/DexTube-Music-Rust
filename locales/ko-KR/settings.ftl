@@ -411,7 +411,6 @@ settings-preview = 시사
 settings-preview-desc = 작업 표시줄과 트레이에 표시되는 모습입니다.
 settings-app-icon-named = 앱 아이콘: { $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = 클래식
 settings-app-icon-smile-ring = 스마일 링
 settings-app-icon-rust-gear = Rust 기어
 settings-app-icon-waveform = 파형
@@ -669,34 +668,9 @@ settings-esc = Esc
 
 ## Updates
 
-settings-updates = 업데이트
-settings-updates-dev-build = 업데이트는 설치된 앱이나 휴대용 앱(개발 빌드)에서만 작동합니다.
-settings-checking-for-updates = 업데이트 확인 중…
-settings-up-to-date = 최신 버전({ $version })을 사용하고 있습니다.
-settings-update-downloading = { $version } 다운로드 중… { $percent }%
-settings-update-ready = 버전 { $version }가 준비되었습니다. DexTube Music를 닫으면 설치됩니다.
-settings-update-available = 버전 { $version }가 나왔습니다. { $step }
-settings-update-failed = 업데이트를 확인할 수 없습니다: { $error }
-settings-update-rate-limited = GitHub이 이 네트워크의 업데이트 확인을 제한하고 있습니다. { $minutes }분 후에 다시 시도하세요.
-settings-version = 버전 { $version }.
-settings-automatic-updates-desc-packaged = 새 버전을 확인하고 버전이 나오면 알려주세요.
-settings-automatic-updates-desc = 백그라운드에서 새 버전을 다운로드하고 앱을 닫을 때 설치하세요.
-settings-automatic-updates = 자동 업데이트
-settings-update-channel = 채널 업데이트
-settings-nightly = 야간
-settings-stable = 안정적인
 settings-status = 상태
-settings-restart-to-update = 업데이트하려면 다시 시작하세요.
 settings-download = 다운로드
-settings-check-now = 지금 확인하세요
-settings-another-copy = 또 다른 사본
-settings-another-copy-desc = DexTube Music는 { $kind }에서도 설치됩니다. 해당 복사본을 제거하려면 { $cmd }를 실행하세요.
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = .deb 패키지
-settings-another-copy-arch = Arch 패키지
-settings-another-copy-rpm = .rpm 패키지
-settings-whats-new = 새로운 소식
-settings-whats-new-in = { $version }의 새로운 기능
 
 ## About
 
@@ -713,8 +687,6 @@ settings-about-background-credit = Kawarp 포트, MIT © Better Lyrics
 settings-fonts-and-icons = 글꼴 및 아이콘
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans(SIL OFL 1.1) • Lucide(ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = 현재까지 다운로드 { $shown }회
-settings-counting-downloads = 다운로드 횟수를 계산하는 중…
 settings-sing-desc = 따라 부르기 다운로드: { $size }
 settings-sing-none = 다운로드하지 않음
 settings-sing-remove = 제거

@@ -411,7 +411,6 @@ settings-preview = 预览
 settings-preview-desc = 它在任务栏和托盘中的外观。
 settings-app-icon-named = 应用程序图标：{ $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = 经典
 settings-app-icon-smile-ring = 微笑圆环
 settings-app-icon-rust-gear = Rust 齿轮
 settings-app-icon-waveform = 波形
@@ -669,34 +668,9 @@ settings-esc = 退出
 
 ## Updates
 
-settings-updates = 更新
-settings-updates-dev-build = 更新仅适用于已安装或便携式应用程序（这是开发版本）。
-settings-checking-for-updates = 正在检查更新...
-settings-up-to-date = 您使用的是最新版本 ({ $version })。
-settings-update-downloading = 正在下载{ $version }…{ $percent }%
-settings-update-ready = { $version } 版本已准备就绪。它会在您关闭 DexTube Music 时安装。
-settings-update-available = 版本 { $version } 已发布。 { $step }
-settings-update-failed = 无法检查更新：{ $error }
-settings-update-rate-limited = GitHub 正在限制你所在网络的更新检查。请在 { $minutes } 分钟后再试。
-settings-version = 版本 { $version }。
-settings-automatic-updates-desc-packaged = 检查新版本并在新版本发布时通知您。
-settings-automatic-updates-desc = 在后台下载新版本，并在关闭应用程序时安装它们。
-settings-automatic-updates = 自动更新
-settings-update-channel = 更新频道
-settings-nightly = 每晚
-settings-stable = 稳定
 settings-status = 状态
-settings-restart-to-update = 重新启动以更新
 settings-download = 下载
-settings-check-now = 立即检查
-settings-another-copy = 另一份
-settings-another-copy-desc = DexTube Music 也是从 { $kind } 安装的。要删除该副本，请运行 { $cmd }
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = .deb 包
-settings-another-copy-arch = Arch 包
-settings-another-copy-rpm = .rpm 包
-settings-whats-new = 最新消息
-settings-whats-new-in = { $version } 的新功能
 
 ## About
 
@@ -713,8 +687,6 @@ settings-about-background-credit = Kawarp 的端口，麻省理工学院 © Bett
 settings-fonts-and-icons = 字体和图标
 settings-about-fonts-credit = Inter、DM Sans、Google Sans Flex、Figtree、Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = 截至目前已下载 { $shown } 次
-settings-counting-downloads = 正在计算下载量...
 settings-sing-desc = 跟唱的下载：{ $size }
 settings-sing-none = 未下载
 settings-sing-remove = 移除

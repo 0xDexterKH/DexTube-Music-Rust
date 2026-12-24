@@ -411,7 +411,6 @@ settings-preview = Попередній перегляд
 settings-preview-desc = Вигляд піктограми на панелі завдань і в області сповіщень.
 settings-app-icon-named = Піктограма застосунку: { $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = Класична
 settings-app-icon-smile-ring = Кільце-усмішка
 settings-app-icon-rust-gear = Шестірня Rust
 settings-app-icon-waveform = Звукова хвиля
@@ -671,39 +670,9 @@ settings-esc = Esc
 
 ## Updates
 
-settings-updates = Оновлення
-settings-updates-dev-build = Оновлення доступні у встановленій або портативній версії. Зараз запущено збірку для розробників.
-settings-checking-for-updates = Перевірка оновлень…
-settings-up-to-date = Установлено останню версію ({ $version }).
-settings-update-downloading = Завантаження { $version }… { $percent }%
-settings-update-ready = Версія { $version } готова. Вона встановиться після закриття DexTube Music.
-settings-update-available = Доступна версія { $version }. { $step }
-settings-update-failed = Не вдалося перевірити оновлення: { $error }
-settings-update-rate-limited = { $minutes ->
-    [one] GitHub обмежує перевірку оновлень із вашої мережі. Спробуйте знову за { $minutes } хвилину.
-    [few] GitHub обмежує перевірку оновлень із вашої мережі. Спробуйте знову за { $minutes } хвилини.
-    [many] GitHub обмежує перевірку оновлень із вашої мережі. Спробуйте знову за { $minutes } хвилин.
-   *[other] GitHub обмежує перевірку оновлень із вашої мережі. Спробуйте знову за { $minutes } хвилини.
-}
-settings-version = Версія { $version }.
-settings-automatic-updates-desc-packaged = Перевіряє наявність нових версій і повідомляє про їхній вихід.
-settings-automatic-updates-desc = Завантажує нові версії у фоновому режимі й установлює їх після закриття застосунку.
-settings-automatic-updates = Автоматичні оновлення
-settings-update-channel = Канал оновлень
-settings-nightly = Нічні збірки
-settings-stable = Стабільний
 settings-status = Стан
-settings-restart-to-update = Перезапустити для оновлення
 settings-download = Завантажити
-settings-check-now = Перевірити зараз
-settings-another-copy = Інша копія
-settings-another-copy-desc = DexTube Music також установлено через { $kind }. Команда видалення цієї копії: { $cmd }
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = пакет .deb
-settings-another-copy-arch = пакет Arch
-settings-another-copy-rpm = пакет .rpm
-settings-whats-new = Що нового
-settings-whats-new-in = Що нового у { $version }
 
 ## About
 
@@ -720,13 +689,6 @@ settings-about-background-credit = Порт Kawarp, MIT © Better Lyrics
 settings-fonts-and-icons = Шрифти й піктограми
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { $count ->
-    [one] Уже { $shown } завантаження
-    [few] Уже { $shown } завантаження
-    [many] Уже { $shown } завантажень
-   *[other] Уже { $shown } завантаження
-}
-settings-counting-downloads = Підрахунок завантажень…
 settings-sing-desc = Завантаження «Співати»: { $size }
 settings-sing-none = Не завантажено
 settings-sing-remove = Видалити

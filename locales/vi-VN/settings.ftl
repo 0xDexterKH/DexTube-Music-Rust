@@ -411,7 +411,6 @@ settings-preview = Xem trước
 settings-preview-desc = Nó trông như thế nào trên thanh tác vụ và trong khay.
 settings-app-icon-named = Biểu tượng ứng dụng: { $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = Cổ điển
 settings-app-icon-smile-ring = Vòng cười
 settings-app-icon-rust-gear = Bánh răng Rust
 settings-app-icon-waveform = Dạng sóng
@@ -668,34 +667,9 @@ settings-esc = Thoát
 
 ## Updates
 
-settings-updates = Cập nhật
-settings-updates-dev-build = Các bản cập nhật chỉ hoạt động trong ứng dụng đã cài đặt hoặc ứng dụng di động (đây là bản dựng phát triển).
-settings-checking-for-updates = Đang kiểm tra cập nhật…
-settings-up-to-date = Bạn đang sử dụng phiên bản mới nhất ({ $version }).
-settings-update-downloading = Đang tải xuống { $version }… { $percent }%
-settings-update-ready = Phiên bản { $version } đã sẵn sàng. Nó cài đặt khi bạn đóng DexTube Music.
-settings-update-available = Phiên bản { $version } đã ra mắt. { $step }
-settings-update-failed = Không thể kiểm tra các bản cập nhật: { $error }
-settings-update-rate-limited = GitHub đang giới hạn việc kiểm tra bản cập nhật từ mạng của bạn. Hãy thử lại sau { $minutes } phút.
-settings-version = Phiên bản { $version }.
-settings-automatic-updates-desc-packaged = Kiểm tra các phiên bản mới và cho bạn biết khi nào có phiên bản mới.
-settings-automatic-updates-desc = Tải xuống các phiên bản mới ở chế độ nền và cài đặt chúng khi bạn đóng ứng dụng.
-settings-automatic-updates = Cập nhật tự động
-settings-update-channel = Cập nhật kênh
-settings-nightly = Hàng đêm
-settings-stable = Ổn định
 settings-status = Trạng thái
-settings-restart-to-update = Khởi động lại để cập nhật
 settings-download = Tải xuống
-settings-check-now = Kiểm tra ngay
-settings-another-copy = Một bản khác
-settings-another-copy-desc = DexTube Music cũng được cài đặt từ { $kind }. Để xóa bản sao đó, hãy chạy { $cmd }
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = gói .deb
-settings-another-copy-arch = gói Arch
-settings-another-copy-rpm = gói .rpm
-settings-whats-new = Có gì mới
-settings-whats-new-in = { $version } có gì mới
 
 ## About
 
@@ -712,8 +686,6 @@ settings-about-background-credit = Một cổng của Kawarp, MIT © Better Lyri
 settings-fonts-and-icons = Phông chữ và biểu tượng
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { $shown } lượt tải xuống tính đến nay
-settings-counting-downloads = Đang đếm số lượt tải xuống…
 settings-sing-desc = Bản tải xuống của Hát theo: { $size }
 settings-sing-none = Chưa tải xuống
 settings-sing-remove = Gỡ

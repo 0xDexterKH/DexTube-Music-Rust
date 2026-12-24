@@ -411,7 +411,6 @@ settings-preview = Önizleme
 settings-preview-desc = Görev çubuğunda ve tepside nasıl göründüğü.
 settings-app-icon-named = Uygulama simgesi: { $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = Klasik
 settings-app-icon-smile-ring = Gülümseyen halka
 settings-app-icon-rust-gear = Rust dişlisi
 settings-app-icon-waveform = Dalga formu
@@ -669,34 +668,9 @@ settings-esc = Esc
 
 ## Updates
 
-settings-updates = Güncellemeler
-settings-updates-dev-build = Güncellemeler yalnızca yüklü veya taşınabilir uygulamada çalışır (bu bir geliştirme sürümüdür).
-settings-checking-for-updates = Güncellemeler kontrol ediliyor…
-settings-up-to-date = En son sürümdesiniz ({ $version }).
-settings-update-downloading = { $version } indiriliyor… { $percent }%
-settings-update-ready = { $version } Sürümü hazır. DexTube Music'yi kapattığınızda yüklenir.
-settings-update-available = { $version } Sürümü çıktı. { $step }
-settings-update-failed = Güncellemeler kontrol edilemedi: { $error }
-settings-update-rate-limited = GitHub ağınızdaki güncelleme denetimlerini sınırlıyor. { $minutes } dakika sonra yeniden deneyin.
-settings-version = Sürüm { $version }.
-settings-automatic-updates-desc-packaged = Yeni sürümleri kontrol edin ve çıktığında size haber verin.
-settings-automatic-updates-desc = Arka planda yeni sürümleri indirin ve uygulamayı kapattığınızda yükleyin.
-settings-automatic-updates = Otomatik güncellemeler
-settings-update-channel = Kanalı güncelle
-settings-nightly = Gecelik
-settings-stable = Kararlı
 settings-status = Durum
-settings-restart-to-update = Güncellemek için yeniden başlatın
 settings-download = İndir
-settings-check-now = Şimdi kontrol et
-settings-another-copy = Başka bir kopya
-settings-another-copy-desc = DexTube Music ayrıca { $kind }'den yüklenir. Bu kopyayı kaldırmak için { $cmd } komutunu çalıştırın
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = .deb paketi
-settings-another-copy-arch = Arch paketi
-settings-another-copy-rpm = .rpm paketi
-settings-whats-new = Yenilikler
-settings-whats-new-in = { $version }'deki yenilikler
 
 ## About
 
@@ -713,8 +687,6 @@ settings-about-background-credit = Kawarp limanı, MIT © Better Lyrics
 settings-fonts-and-icons = Yazı tipleri ve simgeler
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = Şu ana kadar { $shown } indirme
-settings-counting-downloads = İndirmeler sayılıyor…
 settings-sing-desc = Birlikte söyle indirmesi: { $size }
 settings-sing-none = İndirilmedi
 settings-sing-remove = Kaldır

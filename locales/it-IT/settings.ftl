@@ -411,7 +411,6 @@ settings-preview = Anteprima
 settings-preview-desc = Aspetto sulla barra delle applicazioni e nell’area di notifica.
 settings-app-icon-named = Icona dell’app: { $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = Classica
 settings-app-icon-smile-ring = Anello sorridente
 settings-app-icon-rust-gear = Ingranaggio Rust
 settings-app-icon-waveform = Forma d’onda
@@ -669,37 +668,9 @@ settings-esc = Esc
 
 ## Updates
 
-settings-updates = Aggiornamenti
-settings-updates-dev-build = Gli aggiornamenti funzionano con l’app installata o portatile. Questa è una build di sviluppo.
-settings-checking-for-updates = Ricerca di aggiornamenti…
-settings-up-to-date = Stai usando la versione più recente ({ $version }).
-settings-update-downloading = Download di { $version }… { $percent }%
-settings-update-ready = La versione { $version } è pronta. Verrà installata alla chiusura di DexTube Music.
-settings-update-available = È disponibile la versione { $version }. { $step }
-settings-update-failed = Impossibile verificare la disponibilità di aggiornamenti: { $error }
-settings-update-rate-limited = { $minutes ->
-    [one] GitHub sta limitando i controlli degli aggiornamenti dalla tua rete. Riprova tra { $minutes } minuto.
-   *[other] GitHub sta limitando i controlli degli aggiornamenti dalla tua rete. Riprova tra { $minutes } minuti.
-}
-settings-version = Versione { $version }.
-settings-automatic-updates-desc-packaged = Cerca nuove versioni e ti avvisa quando ne viene pubblicata una.
-settings-automatic-updates-desc = Scarica le nuove versioni in background e le installa alla chiusura dell’app.
-settings-automatic-updates = Aggiornamenti automatici
-settings-update-channel = Canale di aggiornamento
-settings-nightly = Build notturne
-settings-stable = Stabile
 settings-status = Stato
-settings-restart-to-update = Riavvia per aggiornare
 settings-download = Scarica
-settings-check-now = Verifica ora
-settings-another-copy = Altra installazione
-settings-another-copy-desc = DexTube Music è installato anche tramite { $kind }. Comando di disinstallazione: { $cmd }
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = il pacchetto .deb
-settings-another-copy-arch = il pacchetto Arch
-settings-another-copy-rpm = il pacchetto .rpm
-settings-whats-new = Novità
-settings-whats-new-in = Novità della versione { $version }
 
 ## About
 
@@ -716,8 +687,6 @@ settings-about-background-credit = Versione adattata di Kawarp, MIT © Better Ly
 settings-fonts-and-icons = Caratteri e icone
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = Già { $shown } download
-settings-counting-downloads = Conteggio dei download…
 settings-sing-desc = Download di Canta: { $size }
 settings-sing-none = Non scaricato
 settings-sing-remove = Rimuovi
