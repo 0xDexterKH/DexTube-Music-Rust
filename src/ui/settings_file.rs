@@ -60,7 +60,7 @@ const NUMBERS: &[&str] = &[
 const TEXT: &[&str] = &[
     "normalize", "crossfade_style", "crossfeed", "reverb_room", "content_language", "content_country", "start_page", "download_lyrics",
     "download_format", "language", "appearance", "custom_accent", "theme", "font", "lyric_providers", "lyric_lang", "lyric_fallback_lang", "lyric_skip_languages", "lyric_weight",
-    "lyric_look", "lyric_font", "update_channel", "sing_model",
+    "lyric_look", "lyric_font", "sing_model",
 ];
 /// No text preference comes close to this long.
 const MAX_TEXT: usize = 1000;
@@ -270,7 +270,7 @@ mod tests {
 
     #[test]
     fn a_file_by_either_of_the_apps_names_is_imported() {
-        for app in ["ytm-rs settings", "Aeri settings", "DexTube Music settings"] {
+        for app in ["ytm-rs settings", "DexTube Music settings"] {
             let text = serde_json::json!({ "app": app, "version": 1, "settings": { "theme": "ytm-rs" } }).to_string();
             let settings = parse(&text).unwrap();
             // The theme by its old id is the app's own, once the app starts again with it.

@@ -585,7 +585,7 @@ async fn github_api(http: &reqwest::Client, url: &str) -> anyhow::Result<reqwest
 fn asset_sha256(asset: &Value) -> Option<String> {
     let digest = asset["digest"].as_str()?;
     let hex = digest.strip_prefix("sha256:")?;
-    (hex.len() == 64 && hex.bytes().all(|b| b.is_ascii_hexdigit())).then(|| hex.to_ascii_lowercase())
+    (!hex.is_empty() && hex.bytes().all(|b| b.is_ascii_hexdigit())).then(|| hex.to_ascii_lowercase())
 }
 
 /// Cookie files a crash left behind, with the session in them: nothing's using them at launch.

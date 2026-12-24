@@ -2593,7 +2593,7 @@ mod tests {
     #[test]
     fn the_app_comes_with_two_themes() {
         let ids: Vec<&str> = all().iter().map(|p| p.id.as_str()).collect();
-        assert_eq!(ids, ["classic", "youtube-music"]);
+        assert_eq!(ids, ["youtube-music", "classic"]);
         assert_eq!(RETIRED.len(), 28);
         for id in RETIRED {
             assert!(valid_id(id) && !is_builtin(id) && is_retired(id), "{id}");

@@ -6559,7 +6559,7 @@ fn theme_card(ui: &mut Ui, p: &crate::preset::Preset, w: f32, selected: bool, ac
 /// A built-in theme's picture: the player with it on, the same song and line in each.
 fn built_in_picture(id: &str) -> Option<egui::ImageSource<'static>> {
     match id {
-        "youtube-music" => Some(("bytes://theme/classic.webp", include_bytes!("../../assets/themes/previews/classic.webp")).into()),
+        "youtube-music" => Some(("bytes://theme/youtube-music.png", include_bytes!("../../assets/themes/previews/youtube-music.png")).into()),
         "classic" => Some(("bytes://theme/classic.webp", include_bytes!("../../assets/themes/previews/classic.webp")).into()),
         _ => None,
     }

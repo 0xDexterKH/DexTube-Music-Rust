@@ -450,7 +450,6 @@ settings-preview = Preview
 settings-preview-desc = How it looks on the taskbar and in the tray.
 settings-app-icon-named = App icon: { $name }
 # The app icons' names. "YT Music" and "Fluent" stay as they are.
-settings-app-icon-classic = Classic
 settings-app-icon-smile-ring = Smile ring
 settings-app-icon-rust-gear = Rust gear
 settings-app-icon-waveform = Waveform
@@ -711,37 +710,10 @@ settings-esc = Esc
 
 ## Updates
 
-settings-updates = Updates
-settings-updates-dev-build = Updates only work in the installed or portable app (this is a development build).
-settings-checking-for-updates = Checking for updates…
-settings-up-to-date = You're on the latest version ({ $version }).
-settings-update-downloading = Downloading { $version }… { $percent }%
-settings-update-ready = Version { $version } is ready. It installs when you close DexTube Music.
-settings-update-available = Version { $version } is out. { $step }
-settings-update-failed = Couldn't check for updates: { $error }
-settings-update-rate-limited = { $minutes ->
-    [one] GitHub is limiting update checks from your network. Try again in { $minutes } minute.
-   *[other] GitHub is limiting update checks from your network. Try again in { $minutes } minutes.
 }
-settings-version = Version { $version }.
-settings-automatic-updates-desc-packaged = Check for new versions and tell you when one is out.
-settings-automatic-updates-desc = Download new versions in the background and install them when you close the app.
-settings-automatic-updates = Automatic updates
-settings-update-channel = Update channel
-settings-nightly = Nightly
-settings-stable = Stable
 settings-status = Status
-settings-restart-to-update = Restart to update
 settings-download = Download
-settings-check-now = Check now
-settings-another-copy = Another copy
-settings-another-copy-desc = DexTube Music is also installed from { $kind }. To remove that copy, run { $cmd }
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
-settings-another-copy-deb = the .deb
-settings-another-copy-arch = the Arch package
-settings-another-copy-rpm = the .rpm
-settings-whats-new = What's new
-settings-whats-new-in = What's new in { $version }
 
 ## About
 
@@ -758,11 +730,7 @@ settings-about-background-credit = A port of Kawarp, MIT © Better Lyrics
 settings-fonts-and-icons = Fonts and icons
 settings-about-fonts-credit = Inter, DM Sans, Google Sans Flex, Figtree, Instrument Sans (SIL OFL 1.1) • Lucide (ISC)
 # { $shown } is { $count } written with its thousands separators.
-settings-downloads-and-counting = { $count ->
-    [one] { $shown } download and counting
-   *[other] { $shown } downloads and counting
 }
-settings-counting-downloads = Counting downloads…
 
 settings-sing-desc = Sing's download: { $size }
 settings-sing-none = Not downloaded
