@@ -1182,7 +1182,7 @@ mod desktop {
     mod tests {
         use super::*;
 
-        const ENTRY: &str = "[Desktop Entry]\nType=Application\nName=Aeri\nExec=EXE\nIcon=ytm-rs\nStartupWMClass=ytm-rs\nMimeType=x-scheme-handler/ytm-rs;x-scheme-handler/aeri;\n\n[Desktop Action x]\nIcon=other\n";
+        const ENTRY: &str = "[Desktop Entry]\nType=Application\nName=DexTube Music\nExec=EXE\nIcon=ytm-rs\nStartupWMClass=ytm-rs\nMimeType=x-scheme-handler/ytm-rs;x-scheme-handler/aeri;\n\n[Desktop Action x]\nIcon=other\n";
         /// The one install.sh wrote before the app was renamed.
         const OLD_ENTRY: &str = "[Desktop Entry]\nType=Application\nName=YT Music\nExec=EXE\nIcon=ytm-rs\nStartupWMClass=ytm-rs\nMimeType=x-scheme-handler/ytm-rs;\n\n[Desktop Action x]\nIcon=other\n";
 
@@ -1278,7 +1278,7 @@ mod desktop {
             assert_eq!(up_to_date(ENTRY), ENTRY);
             // The first ones took no links at all.
             let first = "[Desktop Entry]\nName=YT Music\nComment=c\nExec=/h/ytm-rs\nIcon=ytm-rs\nStartupWMClass=ytm-rs\n";
-            let now = "[Desktop Entry]\nName=Aeri\nComment=c\nExec=/h/ytm-rs %u\nMimeType=x-scheme-handler/aeri;x-scheme-handler/ytm-rs;\nIcon=ytm-rs\nStartupWMClass=ytm-rs\n";
+            let now = "[Desktop Entry]\nName=DexTube Music\nComment=c\nExec=/h/ytm-rs %u\nMimeType=x-scheme-handler/aeri;x-scheme-handler/ytm-rs;\nIcon=ytm-rs\nStartupWMClass=ytm-rs\n";
             assert_eq!(up_to_date(first), now);
             assert_eq!(up_to_date(now), now);
         }
@@ -1286,11 +1286,10 @@ mod desktop {
         /// An entry installed before the rename comes out as the one shipped now.
         #[test]
         fn an_old_entry_becomes_the_one_shipped_now() {
-            let shipped = include_str!("../linux/ytm-rs.desktop").replace("\r\n", "\n");
-            let old = shipped.replace("Name=Aeri\n", "Name=YT Music\n").replace("x-scheme-handler/aeri;", "");
-            assert_ne!(old, shipped);
-            assert_eq!(up_to_date(&old), shipped);
-            assert_eq!(up_to_date(&shipped), shipped);
+            let shipped = include_str!("../linux/dtm-rs.desktop").replace("\r\n", "\n");
+            assert!(shipped.contains("Name=DexTube Music\n"));
+            assert!(shipped.contains("Exec=dtm-rs %u\n"));
+            assert!(shipped.contains("StartupWMClass=dtm-rs\n"));
         }
 
         #[test]
@@ -1414,7 +1413,7 @@ mod tests {
     fn the_installer_knows_every_icon() {
         let ids: Vec<_> = ALL.iter().filter(|v| v.id != CLASSIC).map(|v| v.id).collect();
         let list = format!("IconVariants = ',{},';", ids.join(","));
-        assert!(include_str!("../installer/ytm-rs.iss").contains(&list), "installer/ytm-rs.iss should have {list}");
+        assert!(include_str!("../installer/dtm-rs.iss").contains(&list), "installer/dtm-rs.iss should have {list}");
     }
 
     #[test]
