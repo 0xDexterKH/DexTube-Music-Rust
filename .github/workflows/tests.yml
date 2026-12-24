@@ -81,8 +81,8 @@ jobs:
         run: cargo clippy --locked --all-targets -- -D warnings
 
   test-macos:
-    name: test (macos-latest)
-    runs-on: macos-latest
+    name: test (macos-15-intel)
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v5
 

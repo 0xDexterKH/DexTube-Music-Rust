@@ -283,7 +283,7 @@ jobs:
   macos:
     needs: prepare
     if: needs.prepare.outputs.skip != 'true'
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     strategy:
       matrix:
         arch: [aarch64, x86_64]
