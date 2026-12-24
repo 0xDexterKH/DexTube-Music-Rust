@@ -141,7 +141,7 @@ jobs:
 
   linux:
     needs: prepare
-    if: needs.prepare.outputs.skip != 'true'
+    if: false
     # The oldest supported Ubuntu, so the binary runs on older glibc too.
     runs-on: ubuntu-22.04
     env:
@@ -246,7 +246,7 @@ jobs:
   # nightly still go out, just without the Arch package.
   arch:
     needs: prepare
-    if: needs.prepare.outputs.skip != 'true'
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 120
     continue-on-error: true
@@ -282,7 +282,7 @@ jobs:
   # silicon runner; the Intel build is cross-compiled there.
   macos:
     needs: prepare
-    if: needs.prepare.outputs.skip != 'true'
+    if: false
     runs-on: macos-15-intel
     strategy:
       matrix:
@@ -351,7 +351,7 @@ jobs:
   attach:
     if: >-
       !cancelled() && github.ref_type == 'tag' && needs.prepare.outputs.nightly == '' &&
-      needs.windows.result == 'success' && needs.linux.result == 'success' && needs.macos.result == 'success'
+      needs.windows.result == 'success'
     needs: [prepare, windows, linux, arch, macos]
     runs-on: ubuntu-latest
     steps:
@@ -383,13 +383,13 @@ jobs:
             gh release upload "$GITHUB_REF_NAME" files/* --clobber
             gh release edit "$GITHUB_REF_NAME" --draft=false --latest="$([ -n "$HOLD_LATEST" ] && echo false || echo true)"
           else
-            gh release create "$GITHUB_REF_NAME" files/* --draft --title "Aeri ${GITHUB_REF_NAME#v}" --notes ""
+            gh release create "$GITHUB_REF_NAME" files/* --draft --title "DexTube Music ${GITHUB_REF_NAME#v}" --notes ""
           fi
 
   nightly:
     if: >-
       !cancelled() && needs.prepare.outputs.nightly != '' &&
-      needs.windows.result == 'success' && needs.linux.result == 'success' && needs.macos.result == 'success'
+      needs.windows.result == 'success'
     needs: [prepare, windows, linux, arch, macos]
     runs-on: ubuntu-latest
     steps:
