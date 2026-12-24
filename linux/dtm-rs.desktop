@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=DexTube Music
+GenericName=Music Player
+Comment=Native YouTube Music client
+Exec=dtm-rs %u
+Icon=dtm-rs
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=youtube;yt;music;player;dtm-rs;
+StartupWMClass=dtm-rs
+MimeType=x-scheme-handler/dtm-rs;x-scheme-handler/aeri;

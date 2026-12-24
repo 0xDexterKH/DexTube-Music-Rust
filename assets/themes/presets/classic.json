@@ -1,0 +1,76 @@
+{
+  "id": "classic",
+  "name": "YouTube Music Dark",
+  "creators": ["DexTube Music"],
+  "blurb": "Classic YouTube Music dark theme with pure black canvas, red accents, and docked player bar.",
+  "source": "DexTube Music",
+  "accent": "#ff0000",
+  "background": {
+    "mode": "accent_gradient",
+    "solid": "#030303",
+    "scrim": 0.45
+  },
+  "lyrics": {
+    "rem": 16,
+    "opacity_transition": { "secs": 0.195 },
+    "blur_transition": { "secs": 0.35 }
+  },
+  "cover": { "radius": 8, "shadow": 0.45, "shadow_blur": 40 },
+  "now_playing": { "title_align": "left", "title_px": 26, "artist_px": 16 },
+  "chrome": {
+    "player_bar": "docked",
+    "bar_height": 72,
+    "bar_color": "#212121",
+    "bar_edge_top": true,
+    "bar_border_alpha": 0.1,
+    "bar_layout": "song_middle",
+    "progress_at": "top",
+    "progress_px": 2,
+    "progress_color": "#ff0000",
+    "progress_track": 0.2,
+    "progress_thumb": true,
+    "progress_thumb_px": 6,
+    "thumb_px": 40,
+    "thumb_radius": 2
+  },
+  "app": {
+    "page_bg": "solid",
+    "sidebar": "solid",
+    "sidebar_alpha": 1.0,
+    "sidebar_border": 0.12,
+    "bar_alpha": 1.0,
+    "bar_border": true,
+    "nav": "pill",
+    "nav_item": {
+      "height": 44,
+      "width": 240,
+      "radius": 8,
+      "rail_px": 76,
+      "rail_labels": true,
+      "hover": 0.1,
+      "selected": 0.14,
+      "side_margin": 8,
+      "playlists_plus": true
+    },
+    "top_bar": {
+      "band": [0.96, 68],
+      "band_color": "#030303",
+      "band_on_scroll": true,
+      "logo_text": "DexTube Music",
+      "logo_in_bar": true
+    },
+    "search_look": {
+      "height": 40,
+      "max_px": 480,
+      "color": "#212121",
+      "item_radius": 6
+    },
+    "search_alpha": 0.92,
+    "search_border": 0.15,
+    "search_radius": 8,
+    "card_radius": 6,
+    "thumb_radius": 4,
+    "panel_radius": 8,
+    "text_dim": "#aaaaaa"
+  }
+}
