@@ -103,7 +103,7 @@ Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags
 [Code]
 const
   // Settings › App icon's icons but Classic, as named in appicon.rs (a test checks).
-  IconVariants = ',official,smilering,gear,wave,vinyl,lyrics,duet,kawarp,fluent,';
+  IconVariants = ',smilering,gear,wave,vinyl,lyrics,duet,kawarp,fluent,';
 
 // The icon for the app's shortcuts: the one picked in Settings › App icon (the app saves its
 // name in its data folder) when it's one of IconVariants and in {app}\icons, else the exe's

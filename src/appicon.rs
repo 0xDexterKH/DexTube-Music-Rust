@@ -32,7 +32,6 @@ pub const CLASSIC: &str = "classic";
 
 pub static ALL: &[Variant] = &[
     Variant { id: CLASSIC, label: || "YouTube Music", ico: include_bytes!("../assets/icon/icon.ico"), badge: include_bytes!("../site/badge/classic.png") },
-    variant!("official", || "YouTube Music (Alt)"),
     variant!("smilering", || crate::tr!("settings-app-icon-smile-ring")),
     variant!("gear", || crate::tr!("settings-app-icon-rust-gear")),
     variant!("wave", || crate::tr!("settings-app-icon-waveform")),
@@ -1482,7 +1481,7 @@ mod tests {
     /// patches, they followed such pixels.
     #[test]
     fn the_red_icons_have_no_zero_green_or_blue() {
-        for v in [CLASSIC, "official", "smilering"].map(get) {
+        for v in [CLASSIC, "smilering"].map(get) {
             for (w, _) in ico_entries(v.ico) {
                 let img = v.pixels(w).unwrap();
                 assert_eq!(img.width(), w, "{}", v.id);
@@ -1516,8 +1515,8 @@ mod tests {
     #[test]
     fn classic_and_the_others_are_about_as_wide_in_the_dock() {
         let width = |id| visible_width(&inset(&get(id).rgba(256).unwrap(), get(id).dock_body()));
-        let (classic, official) = (width(CLASSIC), width("official"));
-        assert!(classic.abs_diff(official) <= 8, "classic {classic}, official {official}");
+        let (classic, other) = (width(CLASSIC), width("smilering"));
+        assert!(classic.abs_diff(other) <= 8, "classic {classic}, smilering {other}");
     }
 
     const MACOS_ICON: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/assets/icon/icon-macos.png");

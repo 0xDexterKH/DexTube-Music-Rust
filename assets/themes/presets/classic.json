@@ -45,11 +45,11 @@
       "height": 44,
       "width": 240,
       "radius": 8,
-      "rail_px": 76,
+      "rail_px": 88,
       "rail_labels": true,
       "hover": 0.1,
       "selected": 0.14,
-      "side_margin": 8,
+      "side_margin": 4,
       "playlists_plus": true
     },
     "top_bar": {
