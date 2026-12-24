@@ -69,7 +69,7 @@
 "area: packaging":
   - changed-files:
       - any-glob-to-any-file:
-          - "src/{autostart,update}.rs"
+          - "src/{autostart,install}.rs"
           - src/ui/notes.rs
           - "{installer/**,linux/**,macos/**,flake.nix,.github/workflows/release.yml}"
 
