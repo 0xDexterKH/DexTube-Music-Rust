@@ -1,7 +1,7 @@
 name: Tests
 
-# Runs the tests and clippy on every pull request and on main, sequentially:
-# Windows -> Linux -> macOS.
+# Runs the tests and clippy on every pull request and on main, in parallel:
+# Windows, Linux, and macOS.
 # Not for changes only to the README and its screenshots, which the code doesn't use.
 on:
   pull_request:
@@ -54,7 +54,6 @@ jobs:
 
   test-linux:
     name: test (ubuntu-22.04)
-    needs: test-windows
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v5
@@ -83,7 +82,6 @@ jobs:
 
   test-macos:
     name: test (macos-latest)
-    needs: test-linux
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
