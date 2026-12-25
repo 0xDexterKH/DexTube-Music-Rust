@@ -13,12 +13,12 @@ dotted=${version//-/.}
 required=(
   "-setup-$version.exe" "-setup-$version-arm64.exe"
   "-portable-$version.zip" "-portable-$version-arm64.zip"
-  "-setup-$version-macos-aarch64.dmg" "-setup-$version-macos-x86_64.dmg"
-  "-portable-$version-macos-aarch64.zip" "-portable-$version-macos-x86_64.zip"
   "-$version-linux-x86_64.tar.gz" "-portable-$version-linux-x86_64.tar.gz"
   "_${deb}_amd64.deb"
 )
 optional=(
+  "-setup-$version-macos-aarch64.dmg" "-setup-$version-macos-x86_64.dmg"
+  "-portable-$version-macos-aarch64.zip" "-portable-$version-macos-x86_64.zip"
   "-$version-linux-x86_64.AppImage"
   "-$dotted-1.x86_64.rpm" "-$dotted-1-x86_64.pkg.tar.zst"
 )

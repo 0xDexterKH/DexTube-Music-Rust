@@ -22,7 +22,8 @@ name: Release
 on:
   push:
     tags: ["v*"]
-  workflow_call:
+    branches: [main]
+    paths-ignore: [README.md, docs/readme/**]
   schedule:
     # Off the hour: GitHub delays or drops scheduled runs near it.
     - cron: "47 23 * * *"
@@ -59,7 +60,7 @@ jobs:
 
       - id: v
         env:
-          NIGHTLY: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_call' || inputs.nightly == true }}
+          NIGHTLY: ${{ github.event_name == 'schedule' || (github.event_name == 'push' && github.ref_type != 'tag') || inputs.nightly == true }}
         # See the script for how the version is picked.
         run: bash .github/scripts/nightly-version.sh
 
@@ -288,6 +289,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.skip != 'true'
     runs-on: macos-latest
+    continue-on-error: true
     strategy:
       matrix:
         arch: [aarch64, x86_64]
@@ -355,7 +357,7 @@ jobs:
   attach:
     if: >-
       !cancelled() && github.ref_type == 'tag' && needs.prepare.outputs.nightly == '' &&
-      needs.windows.result == 'success' && needs.linux.result == 'success' && needs.macos.result == 'success'
+      needs.windows.result == 'success' && needs.linux.result == 'success'
     needs: [prepare, windows, linux, arch, macos]
     runs-on: ubuntu-latest
     steps:
@@ -393,7 +395,7 @@ jobs:
   nightly:
     if: >-
       !cancelled() && needs.prepare.outputs.nightly != '' &&
-      needs.windows.result == 'success' && needs.linux.result == 'success' && needs.macos.result == 'success'
+      needs.windows.result == 'success' && needs.linux.result == 'success'
     needs: [prepare, windows, linux, arch, macos]
     runs-on: ubuntu-latest
     steps:
