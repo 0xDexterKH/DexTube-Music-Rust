@@ -174,7 +174,7 @@ fn backdrop(app: &mut App, ui: &mut Ui, rect: Rect, clip: Rect, now: f64, behind
         bg.note_dims(dim_prev(&dim), dim(auto_dim, readable));
         bg.paint(&painter, rect, Params { time: 0.0, blend, intensity: 0.0, saturation: layer.saturate.unwrap_or(b.saturation), dim: dim(auto_dim, readable), dim_prev: dim_prev(&dim), scale: (b.scale * room) + pulse, contrast: 1.0, dither: b.dither, rotate, alpha: 1.0 });
         if (layer.pulse_secs > 0.0 || layer.rotate_secs > 0.0) && app.playing() {
-            ctx.request_repaint_after(std::time::Duration::from_millis(33));
+            ctx.request_repaint_after(std::time::Duration::from_millis(16));
         }
     }
     if themed && b.mode == BgMode::CoverFullbleed {
@@ -263,9 +263,7 @@ fn backdrop(app: &mut App, ui: &mut Ui, rect: Rect, clip: Rect, now: f64, behind
     }
     if app.visualizer && app.playing() && app.shown_video().is_none() {
         visualizer(app, &painter, rect);
-        // The bars change every ~21 ms: 30 fps, like the animated layer, without drawing
-        // Now playing at the screen's full rate.
-        ctx.request_repaint_after(std::time::Duration::from_millis(33));
+        ctx.request_repaint_after(std::time::Duration::from_millis(16));
     }
 }
 
@@ -998,7 +996,7 @@ fn fullbleed_fade(ui: &Ui, song: &crate::model::Track, now: f64, delay: f64, sec
     if k >= 1.0 {
         return None;
     }
-    ui.ctx().request_repaint_after(std::time::Duration::from_millis(33));
+    ui.ctx().request_repaint_after(std::time::Duration::from_millis(16));
     Some((old, k))
 }
 

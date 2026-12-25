@@ -2598,8 +2598,7 @@ pub fn player_bar(app: &mut App, ui: &mut Ui, now: f64) {
                 hgradient(&clip, Rect::from_min_size(byline_area.min, vec2(f, byline_area.height())), edge, Color32::TRANSPARENT);
                 hgradient(&clip, Rect::from_min_max(pos2(byline_area.right() - f, byline_area.top()), byline_area.max), Color32::TRANSPARENT, edge);
             }
-            // A hovered byline stays readable at fifteen updates per second.
-            ui.ctx().request_repaint_after(std::time::Duration::from_millis(66));
+            ui.ctx().request_repaint_after(std::time::Duration::from_millis(16));
             let resp = named(ui.interact(byline_area, ui.scope_id().with("byline"), Sense::click()), &t.artist_line()).on_hover_cursor(egui::CursorIcon::PointingHand);
             menu_on.push(resp.clone());
             if resp.clicked()
@@ -2824,7 +2823,7 @@ pub fn player_bar(app: &mut App, ui: &mut Ui, now: f64) {
             .collect(),
             egui::epaint::PathStroke::new(2.5, glyph),
         )));
-        ui.ctx().request_repaint_after(std::time::Duration::from_millis(33));
+        ui.ctx().request_repaint_after(std::time::Duration::from_millis(16));
     } else if morph > 0.5 {
         widgets::pause_bars(ui, center, 8.0 * (2.0 * morph - 1.0).max(0.4), glyph);
     } else {

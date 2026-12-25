@@ -2985,7 +2985,6 @@ fn settings_tab(app: &mut App, ui: &mut Ui, tab: SettingsTab) {
         SettingsTab::Mini => settings_mini(app, ui),
         SettingsTab::Account => settings_account(app, ui),
         SettingsTab::Connections => {
-            settings_connections(app, ui);
             super::presence::settings(app, ui);
             super::transfer::settings_section(app, ui);
         }
@@ -4958,7 +4957,8 @@ fn settings_app_icon(app: &mut App, ui: &mut Ui) {
     });
 }
 
-/// Settings › Connections, above Discord's sections (`presence::settings`).
+/// Hidden from Settings › Connections; kept compiled so locale keys stay in sync.
+#[allow(dead_code)]
 fn settings_connections(app: &mut App, ui: &mut Ui) {
     let mut remote_enabled = app.remote_enabled;
     settings_section(ui, tr!("settings-connections"), None, None, |ui| {

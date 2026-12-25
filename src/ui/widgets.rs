@@ -581,7 +581,7 @@ pub fn loader(ui: &mut Ui) {
         c + vec2((ang + t * 0.5).cos(), (ang + t * 0.5).sin()) * rr
     }).collect();
     ui.painter().add(egui::Shape::convex_polygon(pts, color, egui::Stroke::NONE));
-    ui.ctx().request_repaint_after(std::time::Duration::from_millis(33));
+    ui.ctx().request_repaint_after(std::time::Duration::from_millis(16));
 }
 
 /// The theme's ring on what has keyboard focus.
@@ -3350,7 +3350,7 @@ fn remote_shown_with(ui: &Ui, url: &str, rect: Rect, radius: f32, tint: Color32,
         Ok(egui::load::TexturePoll::Pending { .. }) => {
             ctx.data_mut(|d| d.insert_temp::<Option<f64>>(id, None));
             shimmer_band(ui, rect, radius, now);
-            ctx.request_repaint_after(std::time::Duration::from_millis(66));
+            ctx.request_repaint_after(std::time::Duration::from_millis(16));
         }
         // A failed image keeps its plain placeholder.
         Err(_) => return false,
@@ -3411,7 +3411,7 @@ pub fn skeleton_rows(ui: &mut Ui, time: f64, rows: usize) {
             ui.painter().rect_filled(b, radius, theme::glass_panel(0.06));
             shimmer_band(ui, b, radius, time);
         }
-        ui.ctx().request_repaint_after(std::time::Duration::from_millis(66));
+        ui.ctx().request_repaint_after(std::time::Duration::from_millis(16));
     }
 }
 
@@ -3438,7 +3438,7 @@ pub fn skeleton(ui: &mut Ui, time: f64, rows: usize, card: f32) {
     }
     // The shimmer needs frames only while it's on screen, and 15 fps is plenty.
     if ui.is_rect_visible(Rect::from_x_y_ranges(ui.max_rect().x_range(), top..=ui.cursor().top())) {
-        ui.ctx().request_repaint_after(std::time::Duration::from_millis(66));
+        ui.ctx().request_repaint_after(std::time::Duration::from_millis(16));
     }
 }
 

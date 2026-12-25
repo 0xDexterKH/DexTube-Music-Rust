@@ -2842,16 +2842,12 @@ impl eframe::App for App {
                 ctx.request_repaint_after(wait);
             }
         } else if np_transition {
-            pace::repaint_after(ctx, Duration::from_millis(33));
+            ctx.request_repaint();
         } else if playing && !self.np_open && !self.mini.busy() && !widgets::equalizer_shown(ctx) && !shell::browse_moves(self) {
-            // Browsing with nothing moving but the progress line and the time: the line
-            // moves a few pixels a second, about one a frame at 10 fps.
-            pace::repaint_after(ctx, Duration::from_millis(100));
-        } else if playing {
-            // The progress line and the time glide with the extrapolated position
-            // (`position_smooth`), which needs a frame to show each step: at 4 fps it stepped.
-            // A line a few pixels a second needs no more than the now-playing view's 30.
+            // Smooth progress line & time while keeping CPU usage low.
             pace::repaint_after(ctx, Duration::from_millis(33));
+        } else if playing {
+            pace::repaint_after(ctx, Duration::from_millis(16));
         } else if self.buffering {
             ctx.request_repaint_after(Duration::from_millis(250));
         }
@@ -2895,8 +2891,8 @@ impl eframe::App for App {
         self.sync_look();
         self.art_blend = self.art_blend_at(now);
         if self.art_blend < 1.0 {
-            // The crossfade to new art (and its accent) finishes even while paused.
-            ctx.request_repaint_after(Duration::from_millis(33));
+            // The crossfade to new art (and its accent) finishes smoothly even while paused.
+            ctx.request_repaint();
         }
         let look = self.look();
         // A spring's overshoot isn't for this: it would say "covered" before it is.
@@ -3642,7 +3638,9 @@ fn frame_pace(raw: &egui::RawInput, full_rate: bool) {
         || geometry_changed
         || mini::moving()
         || raw.events.iter().any(|e| matches!(e, E::PointerButton { .. } | E::MouseWheel { .. } | E::Key { .. } | E::Text(_) | E::Ime(_) | E::Zoom(_) | E::Touch { .. }));
-    if !acting && let Some(wait) = state.last.and_then(|l| Duration::from_millis(16).checked_sub(l.elapsed())) {
+    let min_gap = crate::fullscreen::refresh_rate()
+        .map_or(Duration::from_millis(8), |hz| Duration::from_secs_f64(0.9 / hz));
+    if !acting && let Some(wait) = state.last.and_then(|l| min_gap.checked_sub(l.elapsed())) {
         std::thread::sleep(wait);
     }
     state.last = Some(std::time::Instant::now());
