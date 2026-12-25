@@ -3156,15 +3156,9 @@ fn settings_account(app: &mut App, ui: &mut Ui) {
             });
             divider(ui);
             setting_row(ui, tr!("settings-sign-in-with-cookies"), Some(tr!("settings-sign-in-with-cookies-desc")), |ui| {
-                ui.horizontal(|ui| {
-                    if pill(ui, "Import from Firefox", Some(icon::LINK), false).clicked() {
-                        app.import_firefox_cookies();
-                    }
-                    ui.add_space(6.0);
-                    if pill(ui, tr!("settings-paste-cookies"), None, false).clicked() {
-                        app.cookie_import_open = !app.cookie_import_open;
-                    }
-                });
+                if pill(ui, tr!("settings-paste-cookies"), None, false).clicked() {
+                    app.cookie_import_open = !app.cookie_import_open;
+                }
             });
             if app.cookie_import_open {
                 ui.add_space(4.0);
