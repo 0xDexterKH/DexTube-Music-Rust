@@ -1,5 +1,6 @@
 //! The Google and Spotify sign-in windows, and uploading songs to the account.
 
+use std::path::PathBuf;
 use std::sync::atomic::Ordering;
 
 use crate::backend::Req;
@@ -68,12 +69,194 @@ impl App {
 
     pub(super) fn start_sign_in(&mut self, ctx: &egui::Context) {
         ctx.open_url(egui::OpenUrl::new_tab(
-            "https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fmusic.youtube.com%2F",
+            "https://accounts.google.com/AccountChooser?service=youtube&continue=https%3A%2F%2Fmusic.youtube.com%2F",
         ));
         self.cookie_import_open = true;
         self.settings_tab = super::pages::SettingsTab::Account;
         self.settings_open = true;
+
+        if self.signing_in.swap(true, Ordering::Relaxed) {
+            return;
+        }
+        let baseline = firefox_cookies_mtime();
+        let (backend, busy, ctx) = (self.backend.clone(), self.signing_in.clone(), ctx.clone());
+        std::thread::Builder::new()
+            .name("firefox-cookie-watch".into())
+            .spawn(move || {
+                let deadline = std::time::Instant::now() + std::time::Duration::from_secs(180);
+                // First wait for the user to pick/sign into an account in the browser
+                // (cookies.sqlite or its -wal file changes), or auto-import if a valid
+                // cookie is already present after a short grace period.
+                let start = std::time::Instant::now();
+                let mut imported = false;
+                while std::time::Instant::now() < deadline {
+                    std::thread::sleep(std::time::Duration::from_secs(2));
+                    let changed = firefox_cookies_mtime() != baseline;
+                    let grace_elapsed = start.elapsed() >= std::time::Duration::from_secs(10);
+                    if (changed || grace_elapsed)
+                        && let Ok(cookie) = read_firefox_youtube_cookies()
+                    {
+                        backend.request(Req::SetCookie(cookie));
+                        imported = true;
+                        break;
+                    }
+                }
+                if !imported {
+                    log::debug!("firefox cookie auto-import timed out");
+                }
+                busy.store(false, Ordering::Relaxed);
+                ctx.request_repaint();
+            })
+            .ok();
     }
+
+    pub(super) fn import_firefox_cookies(&mut self) {
+        match read_firefox_youtube_cookies() {
+            Ok(cookie) => {
+                self.backend.request(Req::SetCookie(cookie));
+                self.cookie_input.clear();
+                self.cookie_import_open = false;
+                self.toast("Imported YouTube Music sign-in from Firefox");
+            }
+            Err(err) => {
+                self.toast(&err);
+            }
+        }
+    }
+}
+
+/// Reads `youtube.com` session cookies from the user's local Firefox profile (`cookies.sqlite`),
+/// copying the database to a temporary file first so it works even while Firefox is open.
+pub(super) fn read_firefox_youtube_cookies() -> Result<String, String> {
+    let profile_dbs = firefox_cookie_dbs();
+    if profile_dbs.is_empty() {
+        return Err("No Firefox profile found. Sign in to music.youtube.com in Firefox first.".to_owned());
+    }
+    for db in profile_dbs {
+        if let Ok(Some(cookie)) = read_cookies_from_sqlite(&db) {
+            return Ok(cookie);
+        }
+    }
+    Err("No signed-in YouTube Music cookies found in Firefox. Sign in to music.youtube.com in Firefox and try again.".to_owned())
+}
+
+fn firefox_cookies_mtime() -> Option<std::time::SystemTime> {
+    firefox_cookie_dbs().into_iter().flat_map(|db| {
+        let mut wal = db.as_os_str().to_owned();
+        wal.push("-wal");
+        [db, PathBuf::from(wal)]
+    })
+    .filter_map(|p| std::fs::metadata(p).and_then(|m| m.modified()).ok())
+    .max()
+}
+
+fn firefox_cookie_dbs() -> Vec<PathBuf> {
+    let mut roots = Vec::new();
+    #[cfg(windows)]
+    if let Some(appdata) = std::env::var_os("APPDATA") {
+        roots.push(PathBuf::from(appdata).join("Mozilla").join("Firefox").join("Profiles"));
+    }
+    #[cfg(target_os = "macos")]
+    if let Some(home) = std::env::var_os("HOME") {
+        roots.push(PathBuf::from(home).join("Library").join("Application Support").join("Firefox").join("Profiles"));
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    if let Some(home) = std::env::var_os("HOME") {
+        roots.push(PathBuf::from(home).join(".mozilla").join("firefox"));
+        roots.push(PathBuf::from(&home).join(".var").join("app").join("org.mozilla.firefox").join(".mozilla").join("firefox"));
+    }
+
+    let mut dbs = Vec::new();
+    for root in roots {
+        let Ok(entries) = std::fs::read_dir(root) else { continue };
+        for entry in entries.flatten() {
+            let p = entry.path().join("cookies.sqlite");
+            if p.is_file() {
+                dbs.push(p);
+            }
+        }
+    }
+    // Try most recently modified profile first.
+    dbs.sort_by_key(|p| {
+        std::cmp::Reverse(
+            std::fs::metadata(p)
+                .and_then(|m| m.modified())
+                .unwrap_or(std::time::SystemTime::UNIX_EPOCH),
+        )
+    });
+    dbs
+}
+
+fn read_cookies_from_sqlite(db: &std::path::Path) -> Result<Option<String>, String> {
+    let tmp_base = std::env::temp_dir().join(format!(
+        "dtm-ff-cookies-{}-{}.sqlite",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0)
+    ));
+    let copy_sidecar = |ext: &str| {
+        let mut src = db.as_os_str().to_owned();
+        src.push(ext);
+        let src = PathBuf::from(src);
+        let mut dst = tmp_base.as_os_str().to_owned();
+        dst.push(ext);
+        let dst = PathBuf::from(dst);
+        if src.is_file() {
+            let _ = std::fs::copy(&src, &dst);
+        }
+        dst
+    };
+
+    std::fs::copy(db, &tmp_base).map_err(|e| e.to_string())?;
+    let wal = copy_sidecar("-wal");
+    let shm = copy_sidecar("-shm");
+
+    let result = (|| -> Result<Option<String>, String> {
+        let conn = rusqlite::Connection::open_with_flags(
+            &tmp_base,
+            rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX,
+        )
+        .map_err(|e| e.to_string())?;
+        let mut stmt = conn
+            .prepare("SELECT host, name, value FROM moz_cookies WHERE host = 'music.youtube.com' OR host = '.youtube.com' OR host = 'www.youtube.com'")
+            .map_err(|e| e.to_string())?;
+        let rows = stmt
+            .query_map([], |row| {
+                Ok((
+                    row.get::<_, String>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, String>(2)?,
+                ))
+            })
+            .map_err(|e| e.to_string())?;
+
+        // Prefer music.youtube.com over .youtube.com for duplicate names.
+        let mut map = std::collections::BTreeMap::<String, (u8, String)>::new();
+        for row in rows.flatten() {
+            let (host, name, value) = row;
+            let rank = if host == "music.youtube.com" { 2 } else if host == ".youtube.com" { 1 } else { 0 };
+            let replace = map.get(&name).is_none_or(|(prev, _)| rank >= *prev);
+            if replace {
+                map.insert(name, (rank, value));
+            }
+        }
+        if !map.contains_key("SAPISID") && !map.contains_key("__Secure-3PAPISID") {
+            return Ok(None);
+        }
+        let header = map
+            .into_iter()
+            .map(|(k, (_, v))| format!("{k}={v}"))
+            .collect::<Vec<_>>()
+            .join("; ");
+        Ok(Some(header))
+    })();
+
+    let _ = std::fs::remove_file(&tmp_base);
+    let _ = std::fs::remove_file(&wal);
+    let _ = std::fs::remove_file(&shm);
+    result
 }
 
 /// File types YouTube Music accepts for upload.
